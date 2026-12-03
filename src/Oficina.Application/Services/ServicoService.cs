@@ -82,9 +82,9 @@ public class ServicoService : IServicoService
     private static void Validar(ServicoInputDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Descricao))
-            throw new ArgumentException("A descrição do serviço é obrigatória.", nameof(dto));
+            throw new ValidacaoAplicacaoException("A descrição do serviço é obrigatória.", nameof(dto));
 
         if (dto.Valor < 0)
-            throw new ArgumentException("O valor do serviço não pode ser negativo.", nameof(dto));
+            throw new ValidacaoAplicacaoException("O valor do serviço não pode ser negativo.", nameof(dto));
     }
 }

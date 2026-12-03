@@ -60,7 +60,7 @@ public class CadastroFronteirasEPersistenciaTests
         var (service, repositorio) = CriarEstoqueService();
         var criado = await service.CriarAsync(new EstoqueInputDto { CatalogoId = 1, Quantidade = 5 });
 
-        var ex = await Assert.ThrowsAsync<ArgumentOutOfRangeException>(
+        var ex = await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>(
             () => service.AtualizarAsync(criado.Id, new EstoqueUpdateInputDto { Quantidade = -1 }));
 
         Assert.Contains("A quantidade não pode ser negativa.", ex.Message);
@@ -73,7 +73,7 @@ public class CadastroFronteirasEPersistenciaTests
     {
         var (service, _) = CriarEstoqueService();
 
-        var ex = await Assert.ThrowsAsync<KeyNotFoundException>(
+        var ex = await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => service.CriarAsync(new EstoqueInputDto { CatalogoId = 77, Quantidade = 1 }));
 
         Assert.Equal("Item de catálogo 77 não encontrado.", ex.Message);
@@ -111,7 +111,7 @@ public class CadastroFronteirasEPersistenciaTests
     {
         var (service, repositorio) = CriarServicoService();
 
-        var ex = await Assert.ThrowsAsync<ArgumentException>(
+        var ex = await Assert.ThrowsAnyAsync<ArgumentException>(
             () => service.CriarAsync(new ServicoInputDto { Descricao = "Revisão", Valor = -0.01m }));
 
         Assert.Contains("O valor do serviço não pode ser negativo.", ex.Message);
@@ -123,7 +123,7 @@ public class CadastroFronteirasEPersistenciaTests
     {
         var (service, _) = CriarServicoService();
 
-        var ex = await Assert.ThrowsAsync<ArgumentException>(
+        var ex = await Assert.ThrowsAnyAsync<ArgumentException>(
             () => service.CriarAsync(new ServicoInputDto { Descricao = "   ", Valor = 10m }));
 
         Assert.Contains("A descrição do serviço é obrigatória.", ex.Message);
@@ -179,7 +179,7 @@ public class CadastroFronteirasEPersistenciaTests
         var (service, _) = CriarClienteService();
         await service.CriarAsync(new ClienteInputDto { Nome = "Maria", Documento = Cpf });
 
-        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
+        var ex = await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => service.CriarAsync(new ClienteInputDto { Nome = "Outra", Documento = "52998224725" }));
 
         Assert.Equal($"Já existe um cliente com o documento '{new Documento(Cpf).Formatado()}'.", ex.Message);
@@ -225,11 +225,11 @@ public class CadastroFronteirasEPersistenciaTests
     {
         var (service, _, clienteId) = CriarVeiculoService();
 
-        var semCliente = await Assert.ThrowsAsync<KeyNotFoundException>(() => service.CriarAsync(Veiculo(999)));
+        var semCliente = await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => service.CriarAsync(Veiculo(999)));
         Assert.Equal("Cliente 999 não encontrado.", semCliente.Message);
 
         await service.CriarAsync(Veiculo(clienteId));
-        var duplicada = await Assert.ThrowsAsync<InvalidOperationException>(() => service.CriarAsync(Veiculo(clienteId)));
+        var duplicada = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => service.CriarAsync(Veiculo(clienteId)));
         Assert.Equal("Já existe um veículo com a placa 'ABC1D23'.", duplicada.Message);
     }
     #endregion
@@ -285,7 +285,7 @@ public class CadastroFronteirasEPersistenciaTests
         var (service, _) = CriarUsuarioService();
         await service.CriarAsync(NovoUsuario("admin"));
 
-        var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => service.CriarAsync(NovoUsuario("  admin  ")));
+        var ex = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => service.CriarAsync(NovoUsuario("  admin  ")));
 
         Assert.Equal("O UserName 'admin' já está em uso.", ex.Message);
     }

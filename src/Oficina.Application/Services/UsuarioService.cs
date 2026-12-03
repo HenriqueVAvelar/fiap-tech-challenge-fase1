@@ -90,6 +90,6 @@ public class UsuarioService : IUsuarioService
         var normalizado = userName.Trim();
 
         if (await _repository.UserNameExisteAsync(normalizado, ignorarId))
-            throw new InvalidOperationException($"O UserName '{normalizado}' já está em uso.");
+            throw new ConflitoAplicacaoException($"O UserName '{normalizado}' já está em uso.");
     }
 }

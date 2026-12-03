@@ -84,7 +84,7 @@ public class OrdemServicoEstoqueTests
     {
         CriarOrdemEmDiagnostico();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AdicionarPecaInsumoAsync(OrdemId, Pedido(Filtro, 1)));
     }
 
@@ -94,7 +94,7 @@ public class OrdemServicoEstoqueTests
         CriarEstoque(Filtro, 3);
         var ordem = CriarOrdemEmDiagnostico();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AdicionarPecaInsumoAsync(OrdemId, Pedido(Filtro, 4)));
 
         Assert.Empty(ordem.ItensPecaInsumo);
@@ -108,7 +108,7 @@ public class OrdemServicoEstoqueTests
 
         await _service.AdicionarPecaInsumoAsync(OrdemId, Pedido(Filtro, 3));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AdicionarPecaInsumoAsync(OrdemId, Pedido(Filtro, 3)));
     }
 
@@ -165,7 +165,7 @@ public class OrdemServicoEstoqueTests
         CriarEstoque(Oleo, 1);
         CriarOrdemEmExecucao((Filtro, 4), (Oleo, 2));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.RegistrarConsumoAsync(OrdemId, Consumo(1, 2)));
 
         Assert.Equal(0, _ordens.Atualizacoes);
@@ -177,7 +177,7 @@ public class OrdemServicoEstoqueTests
         CriarEstoque(Filtro, 4); // 2 + 3 = 5 > 4
         CriarOrdemEmExecucao((Filtro, 2), (Filtro, 3));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.RegistrarConsumoAsync(OrdemId, Consumo(1, 2)));
 
         Assert.Equal(0, _ordens.Atualizacoes);
@@ -212,7 +212,7 @@ public class OrdemServicoEstoqueTests
         CriarEstoque(Filtro, 10);
         CriarOrdemEmExecucao((Filtro, 4));
 
-        await Assert.ThrowsAsync<ArgumentException>(
+        await Assert.ThrowsAnyAsync<ArgumentException>(
             () => _service.RegistrarConsumoAsync(OrdemId, Consumo()));
     }
 
@@ -221,7 +221,7 @@ public class OrdemServicoEstoqueTests
     {
         CriarOrdemEmExecucao((Filtro, 1));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.RegistrarConsumoAsync(OrdemId, Consumo(1)));
     }
 
@@ -232,7 +232,7 @@ public class OrdemServicoEstoqueTests
         CriarOrdemEmExecucao((Filtro, 4));
         await _service.RegistrarConsumoAsync(OrdemId, Consumo(1));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.RegistrarConsumoAsync(OrdemId, Consumo(1)));
 
         Assert.Equal(6, filtro.Quantidade);
@@ -244,7 +244,7 @@ public class OrdemServicoEstoqueTests
         CriarEstoque(Filtro, 10);
         CriarOrdemEmExecucao((Filtro, 4));
 
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.RegistrarConsumoAsync(OrdemId, Consumo(1, 99)));
     }
 
@@ -255,7 +255,7 @@ public class OrdemServicoEstoqueTests
         var ordem = CriarOrdemEmDiagnostico();
         ordem.AdicionarPecaInsumo(Filtro, "Filtro de óleo", EnumsConsumivel.TipoConsumivel.Peca, 1, 50m);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.RegistrarConsumoAsync(OrdemId, Consumo(0)));
     }
     #endregion

@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Oficina.Api.Controllers;
 
@@ -15,21 +14,37 @@ public abstract class ApiControllerBase : ControllerBase
         {
             return await acao();
         }
-        catch (KeyNotFoundException ex)
+        catch (RecursoNaoEncontradoException ex)
         {
             return NotFound(ex.Message);
         }
-        catch (ArgumentException ex)
+        catch (EntidadeDominioNaoEncontradaException ex)
+        {
+            return NotFound(ex.Message);
+        }
+        catch (ValidacaoAplicacaoException ex)
         {
             return BadRequest(ex.Message);
         }
-        catch (InvalidOperationException ex)
+        catch (ValidacaoAplicacaoIntervaloException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        catch (ValidacaoDominioException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        catch (ValidacaoDominioIntervaloException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        catch (ConflitoAplicacaoException ex)
         {
             return Conflict(ex.Message);
         }
-        catch (DbUpdateException)
+        catch (RegraDeDominioException ex)
         {
-            return Conflict("A operação conflita com dados existentes (registro duplicado ou em uso por outro cadastro).");
+            return Conflict(ex.Message);
         }
     }
 }

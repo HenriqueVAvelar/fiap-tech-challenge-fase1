@@ -49,13 +49,13 @@ public class UsuarioServiceTests
     {
         await _service.CriarAsync(Input("admin"));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CriarAsync(Input("ADMIN")));
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.CriarAsync(Input("ADMIN")));
     }
 
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoSenhaSemCaractereEspecial()
     {
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.CriarAsync(Input(senha: "Senha123")));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.CriarAsync(Input(senha: "Senha123")));
     }
 
     [Fact]
@@ -82,7 +82,7 @@ public class UsuarioServiceTests
         await _service.CriarAsync(Input("admin"));
         var outro = await _service.CriarAsync(Input("mecanico"));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.AtualizarAsync(outro.Id, new UsuarioUpdateInputDto
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.AtualizarAsync(outro.Id, new UsuarioUpdateInputDto
         {
             Nome = "Outro",
             UserName = "admin",

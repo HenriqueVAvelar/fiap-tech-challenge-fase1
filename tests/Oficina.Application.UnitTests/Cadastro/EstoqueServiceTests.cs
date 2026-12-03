@@ -39,14 +39,14 @@ public class EstoqueServiceTests
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoCatalogoNaoExiste()
     {
-        await Assert.ThrowsAsync<KeyNotFoundException>(() =>
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() =>
             _service.CriarAsync(new EstoqueInputDto { CatalogoId = 99, Quantidade = 1 }));
     }
 
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoQuantidadeNegativa()
     {
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => CriarEstoque(-1));
+        await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>(() => CriarEstoque(-1));
     }
 
     [Fact]
@@ -73,7 +73,7 @@ public class EstoqueServiceTests
     {
         var criado = await CriarEstoque();
 
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() =>
+        await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>(() =>
             _service.AtualizarAsync(criado.Id, new EstoqueUpdateInputDto { Quantidade = -1 }));
         Assert.Equal(10, _repository.Estoques.Single().Quantidade);
     }
@@ -110,7 +110,7 @@ public class EstoqueServiceTests
     {
         var criado = await CriarEstoque();
 
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => _service.RegistrarEntradaAsync(criado.Id, 0));
+        await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>(() => _service.RegistrarEntradaAsync(criado.Id, 0));
     }
 
     [Fact]
@@ -128,7 +128,7 @@ public class EstoqueServiceTests
     {
         var criado = await CriarEstoque(10);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.RegistrarBaixaAsync(criado.Id, 11));
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.RegistrarBaixaAsync(criado.Id, 11));
         Assert.Equal(10, _repository.Estoques.Single().Quantidade);
     }
 

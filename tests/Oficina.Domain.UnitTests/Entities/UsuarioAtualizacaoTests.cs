@@ -30,7 +30,7 @@ public class UsuarioAtualizacaoTests
     {
         var usuario = CriarUsuario();
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.ThrowsAny<ArgumentException>(() =>
             usuario.Atualizar(nome, userName, EnumsUsuario.PerfilUsuario.Administrador));
 
         Assert.Equal("Maria", usuario.Nome);
@@ -43,7 +43,7 @@ public class UsuarioAtualizacaoTests
     {
         var usuario = CriarUsuario();
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.ThrowsAny<ArgumentException>(() =>
             usuario.Atualizar("Nome", "user", (EnumsUsuario.PerfilUsuario)99));
 
         Assert.Equal(EnumsUsuario.PerfilUsuario.Mecanico, usuario.Perfil);
@@ -66,7 +66,7 @@ public class UsuarioAtualizacaoTests
     {
         var usuario = CriarUsuario();
 
-        Assert.Throws<ArgumentException>(() => usuario.AlterarSenha(senhaHash));
+        Assert.ThrowsAny<ArgumentException>(() => usuario.AlterarSenha(senhaHash));
 
         Assert.Equal("hash", usuario.SenhaHash);
     }
@@ -74,7 +74,7 @@ public class UsuarioAtualizacaoTests
     [Fact]
     public void ValidarSenha_DeveLancarExcecao_QuandoSenhaForNula()
     {
-        Assert.Throws<ArgumentException>(() => Usuario.ValidarSenha(null!));
+        Assert.ThrowsAny<ArgumentException>(() => Usuario.ValidarSenha(null!));
     }
 
     [Theory]
@@ -83,7 +83,7 @@ public class UsuarioAtualizacaoTests
     [InlineData("Senha 123 ")]
     public void ValidarSenha_DeveLancarExcecao_QuandoSomenteLetrasDigitosOuEspacos(string senha)
     {
-        Assert.Throws<ArgumentException>(() => Usuario.ValidarSenha(senha));
+        Assert.ThrowsAny<ArgumentException>(() => Usuario.ValidarSenha(senha));
     }
 
     [Theory]

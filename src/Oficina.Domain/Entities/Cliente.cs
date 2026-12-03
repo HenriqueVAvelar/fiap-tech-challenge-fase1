@@ -1,4 +1,4 @@
-﻿using Oficina.Domain.ValueObjects;
+using Oficina.Domain.ValueObjects;
 
 namespace Oficina.Domain.Entities;
 
@@ -35,6 +35,6 @@ public class Cliente
     private static void ValidarNome(string nome)
     {
         if (string.IsNullOrWhiteSpace(nome))
-            throw new ArgumentException("O nome do cliente é obrigatório.", nameof(nome));
+            throw new ValidacaoDominioException("O nome do cliente é obrigatório.", nameof(nome));
     }
 }

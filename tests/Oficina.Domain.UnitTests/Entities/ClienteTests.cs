@@ -21,13 +21,13 @@ public class ClienteTests
     [InlineData("   ")]
     public void Construtor_DeveLancarExcecao_QuandoNomeVazio(string nome)
     {
-        Assert.Throws<ArgumentException>(() => new Cliente(nome, CpfValido()));
+        Assert.ThrowsAny<ArgumentException>(() => new Cliente(nome, CpfValido()));
     }
 
     [Fact]
     public void Construtor_DeveLancarExcecao_QuandoDocumentoNulo()
     {
-        Assert.Throws<ArgumentNullException>(() => new Cliente("Maria", null!));
+        Assert.ThrowsAny<ArgumentNullException>(() => new Cliente("Maria", null!));
     }
 
     [Fact]
@@ -46,8 +46,8 @@ public class ClienteTests
     {
         var cliente = new Cliente("Maria", CpfValido());
 
-        Assert.Throws<ArgumentException>(() => cliente.Atualizar("", CpfValido()));
-        Assert.Throws<ArgumentNullException>(() => cliente.Atualizar("João", null!));
+        Assert.ThrowsAny<ArgumentException>(() => cliente.Atualizar("", CpfValido()));
+        Assert.ThrowsAny<ArgumentNullException>(() => cliente.Atualizar("João", null!));
         Assert.Equal("Maria", cliente.Nome);
     }
 }

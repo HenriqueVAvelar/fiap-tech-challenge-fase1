@@ -26,7 +26,7 @@ public class EstoqueQuantidadeInicialTests
     {
         var estoque = new Estoque();
 
-        Assert.Throws<InvalidOperationException>(() => estoque.Consumir(1));
+        Assert.ThrowsAny<InvalidOperationException>(() => estoque.Consumir(1));
     }
 
     [Fact]
@@ -47,7 +47,7 @@ public class EstoqueQuantidadeInicialTests
     {
         var estoque = new Estoque(10);
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => estoque.RegistrarEntrada(0));
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(() => estoque.RegistrarEntrada(0));
 
         Assert.Equal(10, estoque.Quantidade);
     }

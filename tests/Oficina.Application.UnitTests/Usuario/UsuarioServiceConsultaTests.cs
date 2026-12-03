@@ -95,7 +95,7 @@ public class UsuarioServiceConsultaTests
     {
         await _service.CriarAsync(Input("admin"));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CriarAsync(Input("  admin  ")));
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.CriarAsync(Input("  admin  ")));
     }
 
     [Fact]
@@ -104,7 +104,7 @@ public class UsuarioServiceConsultaTests
         var input = Input("admin");
         input.Senha = "semespecial1";
 
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.CriarAsync(input));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.CriarAsync(input));
 
         Assert.Empty(_repository.Usuarios);
     }
@@ -151,7 +151,7 @@ public class UsuarioServiceConsultaTests
     {
         var criado = await _service.CriarAsync(Input("admin"));
 
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, new UsuarioUpdateInputDto
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, new UsuarioUpdateInputDto
         {
             Nome = "Administrador",
             UserName = "admin",

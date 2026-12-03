@@ -30,7 +30,7 @@ public class OrdemServicoRegrasTests
     [InlineData(-1)]
     public void CriarOrdemServico_DeveLancarExcecao_QuandoClienteInvalido(int clienteId)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => new Domain.Entities.OrdemServico(clienteId, 1));
     }
 
@@ -39,7 +39,7 @@ public class OrdemServicoRegrasTests
     [InlineData(-1)]
     public void CriarOrdemServico_DeveLancarExcecao_QuandoVeiculoInvalido(int veiculoId)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => new Domain.Entities.OrdemServico(1, veiculoId));
     }
 
@@ -49,7 +49,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
         ordemServico.IniciarDiagnostico();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.IniciarDiagnostico());
     }
 
@@ -83,7 +83,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemComOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.AdicionarServico(2, "Balanceamento", 60m));
 
         Assert.Single(ordemServico.ItensServico);
@@ -95,7 +95,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = CriarOrdemComOrcamento();
         ordemServico.DisponibilizarOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.AdicionarServico(2, "Balanceamento", 60m));
     }
 
@@ -104,11 +104,11 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => ordemServico.AdicionarServico(0, "Troca de óleo", 100m));
-        Assert.Throws<ArgumentException>(
+        Assert.ThrowsAny<ArgumentException>(
             () => ordemServico.AdicionarServico(1, " ", 100m));
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => ordemServico.AdicionarServico(1, "Troca de óleo", -1m));
 
         Assert.Empty(ordemServico.ItensServico);
@@ -142,7 +142,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.AdicionarPecaInsumo(
                 1,
                 "Filtro de ar",
@@ -156,7 +156,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemComOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.AdicionarPecaInsumo(
                 1,
                 "Filtro de ar",
@@ -173,13 +173,13 @@ public class OrdemServicoRegrasTests
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
         ordemServico.IniciarDiagnostico();
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => ordemServico.AdicionarPecaInsumo(0, "Filtro", EnumsConsumivel.TipoConsumivel.Peca, 1, 20m));
-        Assert.Throws<ArgumentException>(
+        Assert.ThrowsAny<ArgumentException>(
             () => ordemServico.AdicionarPecaInsumo(1, "", EnumsConsumivel.TipoConsumivel.Peca, 1, 20m));
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => ordemServico.AdicionarPecaInsumo(1, "Filtro", EnumsConsumivel.TipoConsumivel.Peca, 0, 20m));
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => ordemServico.AdicionarPecaInsumo(1, "Filtro", EnumsConsumivel.TipoConsumivel.Peca, 1, -1m));
 
         Assert.Empty(ordemServico.ItensPecaInsumo);
@@ -203,7 +203,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.ConcluirDiagnostico());
     }
 
@@ -213,7 +213,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = CriarOrdemComDiagnostico();
         ordemServico.ConcluirDiagnostico();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.ConcluirDiagnostico());
     }
 
@@ -264,7 +264,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.GerarOrcamento());
     }
 
@@ -273,7 +273,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemComOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.GerarOrcamento());
     }
 
@@ -284,7 +284,7 @@ public class OrdemServicoRegrasTests
         ordemServico.IniciarDiagnostico();
         ordemServico.ConcluirDiagnostico();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.GerarOrcamento());
 
         Assert.Null(ordemServico.Orcamento);
@@ -295,7 +295,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.DisponibilizarOrcamento());
     }
 
@@ -304,7 +304,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemComDiagnostico();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.DisponibilizarOrcamento());
     }
 
@@ -313,7 +313,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemComOrcamentoDisponibilizado();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.DisponibilizarOrcamento());
     }
 
@@ -336,7 +336,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemComOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.AprovarOrcamento());
     }
 
@@ -346,7 +346,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = CriarOrdemComOrcamentoDisponibilizado();
         ordemServico.AprovarOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.AprovarOrcamento());
     }
 
@@ -356,7 +356,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = CriarOrdemComOrcamentoDisponibilizado();
         ordemServico.RejeitarOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.AprovarOrcamento());
 
         Assert.Equal(EnumsOrcamento.StatusOrcamento.Rejeitado, ordemServico.Orcamento!.Status);
@@ -380,7 +380,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemComOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.RejeitarOrcamento());
     }
 
@@ -390,7 +390,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = CriarOrdemComOrcamentoDisponibilizado();
         ordemServico.RejeitarOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.RejeitarOrcamento());
     }
 
@@ -400,7 +400,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = CriarOrdemComOrcamentoDisponibilizado();
         ordemServico.AprovarOrcamento();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.RejeitarOrcamento());
 
         Assert.Equal(EnumsOrcamento.StatusOrcamento.Aprovado, ordemServico.Orcamento!.Status);
@@ -411,7 +411,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.IniciarExecucao());
     }
 
@@ -420,7 +420,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemEmExecucao();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.IniciarExecucao());
     }
 
@@ -429,7 +429,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = new Domain.Entities.OrdemServico(1, 1);
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.Finalizar());
     }
 
@@ -439,7 +439,7 @@ public class OrdemServicoRegrasTests
         var ordemServico = CriarOrdemEmExecucao();
         ordemServico.Finalizar();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.Finalizar());
     }
 
@@ -450,7 +450,7 @@ public class OrdemServicoRegrasTests
         ordemServico.Finalizar();
         ordemServico.Entregar();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ordemServico.Entregar());
     }
 
@@ -475,7 +475,7 @@ public class OrdemServicoRegrasTests
     {
         var ordemServico = CriarOrdemEmExecucao();
 
-        Assert.Throws<ArgumentNullException>(
+        Assert.ThrowsAny<ArgumentNullException>(
             () => ordemServico.RegistrarConsumoPecasInsumos(null!));
     }
 

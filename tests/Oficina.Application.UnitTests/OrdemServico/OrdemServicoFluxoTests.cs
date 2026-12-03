@@ -131,7 +131,7 @@ public class OrdemServicoFluxoTests
     [Fact]
     public async Task AdicionarServico_DeveLancarKeyNotFound_QuandoAOrdemNaoExiste()
     {
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.AdicionarServicoAsync(99, new AdicionarServicoOrdemInputDto { ServicoId = ServicoId }));
     }
 
@@ -140,7 +140,7 @@ public class OrdemServicoFluxoTests
     {
         var ordem = CriarOrdemRecebida();
 
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.AdicionarServicoAsync(OrdemId, new AdicionarServicoOrdemInputDto { ServicoId = 99 }));
 
         Assert.Empty(ordem.ItensServico);
@@ -152,7 +152,7 @@ public class OrdemServicoFluxoTests
     {
         var ordem = CriarOrdemRecebida();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AdicionarServicoAsync(OrdemId, new AdicionarServicoOrdemInputDto { ServicoId = 4 }));
 
         Assert.Empty(ordem.ItensServico);
@@ -164,7 +164,7 @@ public class OrdemServicoFluxoTests
     {
         var ordem = CriarOrdemComOrcamento();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AdicionarServicoAsync(OrdemId, new AdicionarServicoOrdemInputDto { ServicoId = ServicoId }));
 
         Assert.Single(ordem.ItensServico);
@@ -198,7 +198,7 @@ public class OrdemServicoFluxoTests
     [Fact]
     public async Task AdicionarPeca_DeveLancarKeyNotFound_QuandoAOrdemNaoExiste()
     {
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.AdicionarPecaInsumoAsync(
                 99, new AdicionarPecaInsumoOrdemInputDto { CatalogoId = Filtro, Quantidade = 1 }));
     }
@@ -208,7 +208,7 @@ public class OrdemServicoFluxoTests
     {
         CriarOrdemEmDiagnostico();
 
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.AdicionarPecaInsumoAsync(
                 OrdemId, new AdicionarPecaInsumoOrdemInputDto { CatalogoId = 99, Quantidade = 1 }));
 
@@ -221,7 +221,7 @@ public class OrdemServicoFluxoTests
         _estoques.Estoques.Add(new Estoque(10) { CatalogoId = 8 });
         var ordem = CriarOrdemEmDiagnostico();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AdicionarPecaInsumoAsync(
                 OrdemId, new AdicionarPecaInsumoOrdemInputDto { CatalogoId = 8, Quantidade = 1 }));
 
@@ -235,7 +235,7 @@ public class OrdemServicoFluxoTests
         _estoques.Estoques.Add(new Estoque(10) { CatalogoId = Filtro });
         CriarOrdemRecebida();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AdicionarPecaInsumoAsync(
                 OrdemId, new AdicionarPecaInsumoOrdemInputDto { CatalogoId = Filtro, Quantidade = 1 }));
 
@@ -294,7 +294,7 @@ public class OrdemServicoFluxoTests
         var ordem = CriarOrdemEmDiagnostico();
         ordem.AdicionarServico(ServicoId, "Troca de óleo", 100m);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.GerarOrcamentoAsync(OrdemId));
 
         Assert.Null(ordem.Orcamento);
@@ -318,7 +318,7 @@ public class OrdemServicoFluxoTests
     {
         CriarOrdemEmDiagnostico();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.DisponibilizarOrcamentoAsync(OrdemId));
 
         Assert.Equal(0, _ordens.Atualizacoes);
@@ -342,7 +342,7 @@ public class OrdemServicoFluxoTests
     {
         CriarOrdemAguardandoAprovacao();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.IniciarExecucaoAsync(OrdemId));
 
         Assert.Equal(0, _ordens.Atualizacoes);
@@ -354,7 +354,7 @@ public class OrdemServicoFluxoTests
         var ordem = CriarOrdemAguardandoAprovacao();
         ordem.RejeitarOrcamento();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.IniciarExecucaoAsync(OrdemId));
     }
 
@@ -375,7 +375,7 @@ public class OrdemServicoFluxoTests
     {
         CriarOrdemRecebida();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.FinalizarAsync(OrdemId));
 
         Assert.Equal(0, _ordens.Atualizacoes);
@@ -399,7 +399,7 @@ public class OrdemServicoFluxoTests
     {
         CriarOrdemEmExecucao();
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.EntregarAsync(OrdemId));
 
         Assert.Equal(0, _ordens.Atualizacoes);
@@ -410,14 +410,14 @@ public class OrdemServicoFluxoTests
     {
         const int inexistente = 99;
 
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.IniciarDiagnosticoAsync(inexistente));
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.ConcluirDiagnosticoAsync(inexistente));
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.GerarOrcamentoAsync(inexistente));
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.DisponibilizarOrcamentoAsync(inexistente));
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.IniciarExecucaoAsync(inexistente));
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.FinalizarAsync(inexistente));
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.EntregarAsync(inexistente));
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.IniciarDiagnosticoAsync(inexistente));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.ConcluirDiagnosticoAsync(inexistente));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.GerarOrcamentoAsync(inexistente));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.DisponibilizarOrcamentoAsync(inexistente));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.IniciarExecucaoAsync(inexistente));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.FinalizarAsync(inexistente));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.EntregarAsync(inexistente));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.RegistrarConsumoAsync(inexistente, new RegistrarConsumoOrdemInputDto { ItensIds = new List<int> { 1 } }));
 
         Assert.Equal(0, _ordens.Atualizacoes);

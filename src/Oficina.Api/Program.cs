@@ -2,6 +2,7 @@ using dotenv.net;
 using Microsoft.OpenApi.Models;
 using OpenTelemetry.Metrics;
 using Oficina.Api.Extensions;
+using Oficina.Api.Middleware;
 using Oficina.Application.Extensions;
 using Oficina.Infrastructure.Extensions;
 using Oficina.Infrastructure.Security;
@@ -71,6 +72,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// Traduz exceções de negócio em 400/404/409
+app.UseTratamentoErros();
 
 app.UseHttpsRedirection();
 

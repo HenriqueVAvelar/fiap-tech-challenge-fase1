@@ -23,33 +23,29 @@ public class ClientesController : ApiControllerBase
         => Ok(await _service.ObterTodosAsync());
 
     [HttpGet("{documento}")]
-    public Task<IActionResult> GetByDocumento(string documento)
-        => ExecutarAsync(async () =>
-        {
-            var result = await _service.ObterPorDocumentoAsync(documento);
+    public async Task<IActionResult> GetByDocumento(string documento)
+    {
+        var result = await _service.ObterPorDocumentoAsync(documento);
 
-            return result is null ? NotFound() : Ok(result);
-        });
+        return result is null ? NotFound() : Ok(result);
+    }
 
     [HttpPost]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Create([FromBody] ClienteInputDto cliente)
-        => ExecutarAsync(async () =>
-        {
-            var criado = await _service.CriarAsync(cliente);
+    public async Task<IActionResult> Create([FromBody] ClienteInputDto cliente)
+    {
+        var criado = await _service.CriarAsync(cliente);
 
-            return CreatedAtAction(nameof(GetByDocumento), new { documento = criado.Documento }, criado);
-        });
+        return CreatedAtAction(nameof(GetByDocumento), new { documento = criado.Documento }, criado);
+    }
 
     [HttpPut("{documento}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Update(string documento, [FromBody] ClienteInputDto cliente)
-        => ExecutarAsync(async () =>
-            await _service.AtualizarAsync(documento, cliente) ? NoContent() : NotFound());
+    public async Task<IActionResult> Update(string documento, [FromBody] ClienteInputDto cliente)
+        => await _service.AtualizarAsync(documento, cliente) ? NoContent() : NotFound();
 
     [HttpDelete("{documento}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Delete(string documento)
-        => ExecutarAsync(async () =>
-            await _service.RemoverAsync(documento) ? NoContent() : NotFound());
+    public async Task<IActionResult> Delete(string documento)
+        => await _service.RemoverAsync(documento) ? NoContent() : NotFound();
 }

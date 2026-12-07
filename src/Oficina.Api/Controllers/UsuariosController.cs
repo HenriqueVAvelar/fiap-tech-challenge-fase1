@@ -36,26 +36,24 @@ public class UsuariosController : ApiControllerBase
 
     [HttpPost]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Create([FromBody] UsuarioInputDto usuario)
-        => ExecutarAsync(async () =>
-        {
-            var criado = await _service.CriarAsync(usuario);
+    public async Task<IActionResult> Create([FromBody] UsuarioInputDto usuario)
+    {
+        var criado = await _service.CriarAsync(usuario);
 
-            return CreatedAtAction(nameof(GetById), new { id = criado.Id }, criado);
-        });
+        return CreatedAtAction(nameof(GetById), new { id = criado.Id }, criado);
+    }
 
     [HttpPut("{id:int}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Update(int id, [FromBody] UsuarioUpdateInputDto usuario)
-        => ExecutarAsync(async () =>
-        {
-            var atualizado = await _service.AtualizarAsync(id, usuario);
+    public async Task<IActionResult> Update(int id, [FromBody] UsuarioUpdateInputDto usuario)
+    {
+        var atualizado = await _service.AtualizarAsync(id, usuario);
 
-            if (!atualizado)
-                return NotFound();
+        if (!atualizado)
+            return NotFound();
 
-            return NoContent();
-        });
+        return NoContent();
+    }
 
     [HttpDelete("{id:int}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]

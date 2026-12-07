@@ -38,7 +38,7 @@ public class OrdemServicoEstoqueTests
 
     private Estoque CriarEstoque(int catalogoId, int saldo)
     {
-        var estoque = new Estoque(saldo) { CatalogoId = catalogoId };
+        var estoque = new Estoque(catalogoId, saldo);
         _estoques.Itens.Add(estoque);
         return estoque;
     }

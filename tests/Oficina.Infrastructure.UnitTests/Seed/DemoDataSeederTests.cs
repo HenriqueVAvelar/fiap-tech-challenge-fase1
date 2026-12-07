@@ -128,7 +128,7 @@ public class DemoDataSeederTests
     {
         var existente = new Catalogo("Alternador", 900m, EnumsConsumivel.TipoConsumivel.Peca, true);
         await _repositorios.Catalogos.AdicionarAsync(existente);
-        await _repositorios.Estoques.AdicionarAsync(new Estoque(3) { CatalogoId = existente.Id });
+        await _repositorios.Estoques.AdicionarAsync(new Estoque(existente.Id, 3));
 
         await CriarServicos(habilitado: false).SeedDadosDemoAsync();
 

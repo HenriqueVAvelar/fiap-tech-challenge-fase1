@@ -2,10 +2,10 @@ namespace Oficina.Domain.Entities;
 
 public class Estoque
 {
-    public int Id { get; set; }
-    public int CatalogoId { get; set; }
-    public int Quantidade { get; set; }
-    public Catalogo Catalogo { get; set; }
+    public int Id { get; private set; }
+    public int CatalogoId { get; private set; }
+    public int Quantidade { get; private set; }
+    public Catalogo Catalogo { get; private set; }
 
         
     private Estoque()
@@ -21,7 +21,20 @@ public class Estoque
         Quantidade = quantidadeInicial;
     }
 
+    public Estoque(int catalogoId, int quantidadeInicial) : this(quantidadeInicial)
+    {
+        CatalogoId = catalogoId;
+    }
+
     public bool PossuiSaldoPara(int quantidade) => quantidade <= Quantidade;
+
+    public void DefinirQuantidade(int quantidade)
+    {
+        if (quantidade < 0)
+            throw new ValidacaoDominioIntervaloException(nameof(quantidade), "A quantidade não pode ser negativa.");
+
+        Quantidade = quantidade;
+    }
 
     public void RegistrarEntrada(int quantidade)
     {

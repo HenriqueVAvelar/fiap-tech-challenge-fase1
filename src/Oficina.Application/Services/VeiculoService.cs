@@ -61,11 +61,7 @@ public class VeiculoService : IVeiculoService
         var novaPlaca = new Placa(dto.Placa);
         await GarantirPlacaDisponivelAsync(novaPlaca, veiculo.Id);
 
-        veiculo.ClienteId = dto.ClienteId;
-        veiculo.Placa = novaPlaca;
-        veiculo.Marca = dto.Marca.Trim();
-        veiculo.Modelo = dto.Modelo.Trim();
-        veiculo.Ano = dto.Ano;
+        veiculo.Atualizar(dto.ClienteId, novaPlaca, dto.Marca.Trim(), dto.Modelo.Trim(), dto.Ano);
 
         await _repository.AtualizarAsync(veiculo);
 

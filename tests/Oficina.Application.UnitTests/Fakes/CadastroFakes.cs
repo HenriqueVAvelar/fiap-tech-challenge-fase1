@@ -72,7 +72,7 @@ internal sealed class FakeClienteRepository : IClienteRepository
 
     public Task AdicionarAsync(Cliente cliente)
     {
-        cliente.Id = _proximoId++;
+        CadastroFakes.DefinirId(cliente, _proximoId++);
         Clientes.Add(cliente);
         return Task.CompletedTask;
     }
@@ -109,7 +109,7 @@ internal sealed class FakeVeiculoRepository : IVeiculoRepository
 
     public Task AdicionarAsync(Veiculo veiculo)
     {
-        veiculo.Id = _proximoId++;
+        CadastroFakes.DefinirId(veiculo, _proximoId++);
         Veiculos.Add(veiculo);
         return Task.CompletedTask;
     }
@@ -140,7 +140,7 @@ internal sealed class FakeServicoRepository : IServicoRepository
 
     public Task AdicionarAsync(Servico servico)
     {
-        servico.Id = _proximoId++;
+        CadastroFakes.DefinirId(servico, _proximoId++);
         Servicos.Add(servico);
         return Task.CompletedTask;
     }
@@ -174,7 +174,7 @@ internal sealed class FakeEstoqueRepository : IEstoqueRepository
 
     public Task AdicionarAsync(Estoque estoque)
     {
-        estoque.Id = _proximoId++;
+        CadastroFakes.DefinirId(estoque, _proximoId++);
         Estoques.Add(estoque);
         return Task.CompletedTask;
     }

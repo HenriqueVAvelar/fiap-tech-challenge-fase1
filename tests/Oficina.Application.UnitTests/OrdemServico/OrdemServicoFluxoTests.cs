@@ -24,9 +24,9 @@ public class OrdemServicoFluxoTests
     public OrdemServicoFluxoTests()
     {
         _servicos.Servicos.Add(DefinirId(
-            new Servico { Descricao = "Troca de óleo", Valor = 100m, Ativo = true }, ServicoId));
+            new Servico("Troca de óleo", 100m, true), ServicoId));
         _servicos.Servicos.Add(DefinirId(
-            new Servico { Descricao = "Serviço antigo", Valor = 10m, Ativo = false }, 4));
+            new Servico("Serviço antigo", 10m, false), 4));
 
         _catalogo.Itens.Add(DefinirId(
             new CatalogoItem("Filtro de óleo", 50m, EnumsConsumivel.TipoConsumivel.Peca, true), Filtro));
@@ -176,7 +176,7 @@ public class OrdemServicoFluxoTests
     [Fact]
     public async Task AdicionarPeca_DeveIncluirOItemComDadosDoCatalogo_SemAlterarOEstoque()
     {
-        var estoque = new Estoque(10) { CatalogoId = Filtro };
+        var estoque = new Estoque(Filtro, 10);
         _estoques.Estoques.Add(estoque);
         CriarOrdemEmDiagnostico();
 
@@ -218,7 +218,7 @@ public class OrdemServicoFluxoTests
     [Fact]
     public async Task AdicionarPeca_DeveLancarInvalidOperation_QuandoOItemDeCatalogoEstaInativo()
     {
-        _estoques.Estoques.Add(new Estoque(10) { CatalogoId = 8 });
+        _estoques.Estoques.Add(new Estoque(8, 10));
         var ordem = CriarOrdemEmDiagnostico();
 
         await Assert.ThrowsAnyAsync<InvalidOperationException>(
@@ -232,7 +232,7 @@ public class OrdemServicoFluxoTests
     [Fact]
     public async Task AdicionarPeca_DeveLancarInvalidOperation_QuandoOrdemNaoEstaEmDiagnostico()
     {
-        _estoques.Estoques.Add(new Estoque(10) { CatalogoId = Filtro });
+        _estoques.Estoques.Add(new Estoque(Filtro, 10));
         CriarOrdemRecebida();
 
         await Assert.ThrowsAnyAsync<InvalidOperationException>(

@@ -36,12 +36,7 @@ public class ServicoService : IServicoService
     {
         Validar(dto);
 
-        var servico = new Servico
-        {
-            Descricao = dto.Descricao.Trim(),
-            Valor = dto.Valor,
-            Ativo = dto.Ativo
-        };
+        var servico = new Servico(dto.Descricao, dto.Valor, dto.Ativo);
 
         await _repository.AdicionarAsync(servico);
 
@@ -57,9 +52,7 @@ public class ServicoService : IServicoService
 
         Validar(dto);
 
-        servico.Descricao = dto.Descricao.Trim();
-        servico.Valor = dto.Valor;
-        servico.Ativo = dto.Ativo;
+        servico.Atualizar(dto.Descricao, dto.Valor, dto.Ativo);
 
         await _repository.AtualizarAsync(servico);
 

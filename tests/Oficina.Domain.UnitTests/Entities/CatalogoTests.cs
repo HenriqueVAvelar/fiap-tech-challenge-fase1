@@ -22,13 +22,13 @@ public class CatalogoTests
     [InlineData("  ")]
     public void Construtor_DeveLancarExcecao_QuandoNomeVazio(string nome)
     {
-        Assert.Throws<ArgumentException>(() => new Catalogo(nome, 10m, EnumsConsumivel.TipoConsumivel.Insumo, true));
+        Assert.ThrowsAny<ArgumentException>(() => new Catalogo(nome, 10m, EnumsConsumivel.TipoConsumivel.Insumo, true));
     }
 
     [Fact]
     public void Construtor_DeveLancarExcecao_QuandoPrecoNegativo()
     {
-        Assert.Throws<ArgumentException>(() => new Catalogo("Óleo", -0.01m, EnumsConsumivel.TipoConsumivel.Insumo, true));
+        Assert.ThrowsAny<ArgumentException>(() => new Catalogo("Óleo", -0.01m, EnumsConsumivel.TipoConsumivel.Insumo, true));
     }
 
     [Fact]
@@ -58,9 +58,9 @@ public class CatalogoTests
     {
         var catalogo = new Catalogo("Óleo", 40m, EnumsConsumivel.TipoConsumivel.Insumo, true);
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.ThrowsAny<ArgumentException>(() =>
             catalogo.Atualizar("", 50m, EnumsConsumivel.TipoConsumivel.Peca, false, null));
-        Assert.Throws<ArgumentException>(() =>
+        Assert.ThrowsAny<ArgumentException>(() =>
             catalogo.Atualizar("Outro", -1m, EnumsConsumivel.TipoConsumivel.Peca, false, null));
 
         Assert.Equal("Óleo", catalogo.Nome);

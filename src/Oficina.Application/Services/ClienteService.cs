@@ -78,6 +78,6 @@ public class ClienteService : IClienteService
     private async Task GarantirDocumentoDisponivelAsync(Documento documento, int? ignorarId = null)
     {
         if (await _repository.DocumentoExisteAsync(documento.Numero, ignorarId))
-            throw new InvalidOperationException($"Já existe um cliente com o documento '{documento.Formatado()}'.");
+            throw new ConflitoAplicacaoException($"Já existe um cliente com o documento '{documento.Formatado()}'.");
     }
 }

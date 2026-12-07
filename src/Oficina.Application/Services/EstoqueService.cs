@@ -37,12 +37,9 @@ public class EstoqueService : IEstoqueService
     public async Task<EstoqueDto> CriarAsync(EstoqueInputDto dto)
     {
         if (await _catalogoRepository.ObterPorIdAsync(dto.CatalogoId) is null)
-            throw new KeyNotFoundException($"Item de catálogo {dto.CatalogoId} não encontrado.");
+            throw new RecursoNaoEncontradoException($"Item de catálogo {dto.CatalogoId} não encontrado.");
 
-        var estoque = new Estoque(dto.Quantidade)
-        {
-            CatalogoId = dto.CatalogoId
-        };
+        var estoque = new Estoque(dto.CatalogoId, dto.Quantidade);
 
         await _repository.AdicionarAsync(estoque);
 
@@ -57,9 +54,9 @@ public class EstoqueService : IEstoqueService
             return false;
 
         if (dto.Quantidade < 0)
-            throw new ArgumentOutOfRangeException(nameof(dto), "A quantidade não pode ser negativa.");
+            throw new ValidacaoAplicacaoIntervaloException(nameof(dto), "A quantidade não pode ser negativa.");
 
-        estoque.Quantidade = dto.Quantidade;
+        estoque.DefinirQuantidade(dto.Quantidade);
 
         await _repository.AtualizarAsync(estoque);
 

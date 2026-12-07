@@ -36,19 +36,19 @@ public class ClienteServiceTests
     {
         await _service.CriarAsync(Input());
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CriarAsync(Input("Outra", "52998224725")));
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.CriarAsync(Input("Outra", "52998224725")));
     }
 
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoDocumentoInvalido()
     {
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.CriarAsync(Input(documento: "123")));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.CriarAsync(Input(documento: "123")));
     }
 
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoNomeVazio()
     {
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.CriarAsync(Input(nome: " ")));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.CriarAsync(Input(nome: " ")));
     }
 
     [Fact]
@@ -104,7 +104,7 @@ public class ClienteServiceTests
         await _service.CriarAsync(Input("Maria", CpfA));
         await _service.CriarAsync(Input("João", CpfB));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.AtualizarAsync(CpfB, Input("João", CpfA)));
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.AtualizarAsync(CpfB, Input("João", CpfA)));
     }
 
     [Fact]

@@ -9,7 +9,7 @@ namespace Oficina.Api.Controllers;
 [Authorize]
 [ApiController]
 [Route("[controller]")]
-public class UsuariosController : ControllerBase
+public class UsuariosController : ApiControllerBase
 {
     private readonly IUsuarioService _service;
 
@@ -38,43 +38,21 @@ public class UsuariosController : ControllerBase
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
     public async Task<IActionResult> Create([FromBody] UsuarioInputDto usuario)
     {
-        try
-        {
-            var criado = await _service.CriarAsync(usuario);
+        var criado = await _service.CriarAsync(usuario);
 
-            return CreatedAtAction(nameof(GetById), new { id = criado.Id }, criado);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-        catch (InvalidOperationException ex)
-        {
-            return Conflict(ex.Message);
-        }
+        return CreatedAtAction(nameof(GetById), new { id = criado.Id }, criado);
     }
 
     [HttpPut("{id:int}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
     public async Task<IActionResult> Update(int id, [FromBody] UsuarioUpdateInputDto usuario)
     {
-        try
-        {
-            var atualizado = await _service.AtualizarAsync(id, usuario);
+        var atualizado = await _service.AtualizarAsync(id, usuario);
 
-            if (!atualizado)
-                return NotFound();
+        if (!atualizado)
+            return NotFound();
 
-            return NoContent();
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-        catch (InvalidOperationException ex)
-        {
-            return Conflict(ex.Message);
-        }
+        return NoContent();
     }
 
     [HttpDelete("{id:int}")]

@@ -36,7 +36,7 @@ public class DocumentoTests
     [InlineData("11444777000162")]
     public void DeveLancarExcecao_QuandoDigitosVerificadoresInvalidos(string entrada)
     {
-        Assert.Throws<ArgumentException>(() => new Documento(entrada));
+        Assert.ThrowsAny<ArgumentException>(() => new Documento(entrada));
     }
 
     [Theory]
@@ -46,7 +46,7 @@ public class DocumentoTests
     [InlineData("00000000000000")]
     public void DeveLancarExcecao_QuandoTodosOsDigitosSaoIguais(string entrada)
     {
-        Assert.Throws<ArgumentException>(() => new Documento(entrada));
+        Assert.ThrowsAny<ArgumentException>(() => new Documento(entrada));
     }
 
     [Theory]
@@ -58,7 +58,7 @@ public class DocumentoTests
     [InlineData("123456789012345")]
     public void DeveLancarExcecao_QuandoVazioOuTamanhoInvalido(string entrada)
     {
-        Assert.Throws<ArgumentException>(() => new Documento(entrada));
+        Assert.ThrowsAny<ArgumentException>(() => new Documento(entrada));
     }
 
     [Fact]

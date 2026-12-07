@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Oficina.Domain.Entities;
+using Oficina.Application.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +22,19 @@ public class OficinaDbContext : DbContext
     public DbSet<Servico> Servicos { get; set; }
     public DbSet<Veiculo> Veiculos { get; set; }
     public DbSet<Usuario> Usuarios { get; set; }
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await base.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex)
+        {
+            throw new ConflitoAplicacaoException(
+                "A operação conflita com dados existentes (registro duplicado ou em uso por outro cadastro).", ex);
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

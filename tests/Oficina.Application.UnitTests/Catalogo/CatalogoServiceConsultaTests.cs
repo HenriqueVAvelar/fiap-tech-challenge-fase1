@@ -42,8 +42,8 @@ public class CatalogoServiceConsultaTests
     {
         var criado = await _service.CriarAsync(Input());
 
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, Input(nome: "")));
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, Input(preco: -1m)));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, Input(nome: "")));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, Input(preco: -1m)));
 
         Assert.Equal(0, _repository.Atualizacoes);
         Assert.Equal("Óleo 5W30", _repository.Itens.Single().Nome);

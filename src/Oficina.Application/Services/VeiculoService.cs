@@ -61,11 +61,7 @@ public class VeiculoService : IVeiculoService
         var novaPlaca = new Placa(dto.Placa);
         await GarantirPlacaDisponivelAsync(novaPlaca, veiculo.Id);
 
-        veiculo.ClienteId = dto.ClienteId;
-        veiculo.Placa = novaPlaca;
-        veiculo.Marca = dto.Marca.Trim();
-        veiculo.Modelo = dto.Modelo.Trim();
-        veiculo.Ano = dto.Ano;
+        veiculo.Atualizar(dto.ClienteId, novaPlaca, dto.Marca.Trim(), dto.Modelo.Trim(), dto.Ano);
 
         await _repository.AtualizarAsync(veiculo);
 
@@ -88,12 +84,12 @@ public class VeiculoService : IVeiculoService
     private async Task GarantirPlacaDisponivelAsync(Placa placa, int? ignorarId = null)
     {
         if (await _repository.PlacaExisteAsync(placa.Valor, ignorarId))
-            throw new InvalidOperationException($"Já existe um veículo com a placa '{placa.Valor}'.");
+            throw new ConflitoAplicacaoException($"Já existe um veículo com a placa '{placa.Valor}'.");
     }
 
     private async Task GarantirClienteExisteAsync(int clienteId)
     {
         if (await _clienteRepository.ObterPorIdAsync(clienteId) is null)
-            throw new KeyNotFoundException($"Cliente {clienteId} não encontrado.");
+            throw new RecursoNaoEncontradoException($"Cliente {clienteId} não encontrado.");
     }
 }

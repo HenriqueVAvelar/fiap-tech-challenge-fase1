@@ -28,84 +28,83 @@ public class OrdensServicoController : ApiControllerBase
     
     [HttpGet("{documento}")]
     [AllowAnonymous]
-    public Task<IActionResult> GetByDocumento(string documento)
-        => ExecutarAsync(async () => Ok(await _service.ObterPorDocumentoAsync(documento)));
+    public async Task<IActionResult> GetByDocumento(string documento)
+        => Ok(await _service.ObterPorDocumentoAsync(documento));
 
     [HttpPost]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> Create([FromBody] CriarOrdemServicoInputDto ordem)
-        => ExecutarAsync(async () =>
-        {
-            var criada = await _service.CriarAsync(ordem);
+    public async Task<IActionResult> Create([FromBody] CriarOrdemServicoInputDto ordem)
+    {
+        var criada = await _service.CriarAsync(ordem);
 
-            var documento = new string(ordem.Documento.Where(char.IsDigit).ToArray());
+        var documento = new string(ordem.Documento.Where(char.IsDigit).ToArray());
 
-            return CreatedAtAction(nameof(GetByDocumento), new { documento }, criada);
-        });
+        return CreatedAtAction(nameof(GetByDocumento), new { documento }, criada);
+    }
 
     [HttpPost("{id:int}/servicos")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> AdicionarServico(int id, [FromBody] AdicionarServicoOrdemInputDto servico)
-        => ExecutarAsync(async () => Ok(await _service.AdicionarServicoAsync(id, servico)));
+    public async Task<IActionResult> AdicionarServico(int id, [FromBody] AdicionarServicoOrdemInputDto servico)
+        => Ok(await _service.AdicionarServicoAsync(id, servico));
 
     [HttpPost("{id:int}/pecas-insumos")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> AdicionarPecaInsumo(int id, [FromBody] AdicionarPecaInsumoOrdemInputDto item)
-        => ExecutarAsync(async () => Ok(await _service.AdicionarPecaInsumoAsync(id, item)));
+    public async Task<IActionResult> AdicionarPecaInsumo(int id, [FromBody] AdicionarPecaInsumoOrdemInputDto item)
+        => Ok(await _service.AdicionarPecaInsumoAsync(id, item));
 
     [HttpPost("{id:int}/consumir-pecas-insumos")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> RegistrarConsumo(int id, [FromBody] RegistrarConsumoOrdemInputDto consumo)
-        => ExecutarAsync(async () => Ok(await _service.RegistrarConsumoAsync(id, consumo)));
+    public async Task<IActionResult> RegistrarConsumo(int id, [FromBody] RegistrarConsumoOrdemInputDto consumo)
+        => Ok(await _service.RegistrarConsumoAsync(id, consumo));
 
     [HttpPost("{id:int}/iniciar-diagnostico")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> IniciarDiagnostico(int id)
-        => ExecutarAsync(async () => Ok(await _service.IniciarDiagnosticoAsync(id)));
+    public async Task<IActionResult> IniciarDiagnostico(int id)
+        => Ok(await _service.IniciarDiagnosticoAsync(id));
 
     [HttpPost("{id:int}/concluir-diagnostico")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> ConcluirDiagnostico(int id)
-        => ExecutarAsync(async () => Ok(await _service.ConcluirDiagnosticoAsync(id)));
+    public async Task<IActionResult> ConcluirDiagnostico(int id)
+        => Ok(await _service.ConcluirDiagnosticoAsync(id));
 
     [HttpPost("{id:int}/gerar-orcamento")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> GerarOrcamento(int id)
-        => ExecutarAsync(async () => Ok(await _service.GerarOrcamentoAsync(id)));
+    public async Task<IActionResult> GerarOrcamento(int id)
+        => Ok(await _service.GerarOrcamentoAsync(id));
 
     [HttpPost("{id:int}/disponibilizar-orcamento")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> DisponibilizarOrcamento(int id)
-        => ExecutarAsync(async () => Ok(await _service.DisponibilizarOrcamentoAsync(id)));
+    public async Task<IActionResult> DisponibilizarOrcamento(int id)
+        => Ok(await _service.DisponibilizarOrcamentoAsync(id));
 
     /// <summary>
     /// Aprova o orçamento da OS do cliente que está aguardando decisão, identificado pelo CPF/CNPJ.
     /// Se o cliente tiver mais de uma OS aguardando, informe a placa do veículo.
     /// </summary>
     [HttpPost("{documento}/aprovar-orcamento")]
-    public Task<IActionResult> AprovarOrcamento(string documento, [FromQuery] string? placa = null)
-        => ExecutarAsync(async () => Ok(await _service.AprovarOrcamentoAsync(documento, placa)));
+    public async Task<IActionResult> AprovarOrcamento(string documento, [FromQuery] string? placa = null)
+        => Ok(await _service.AprovarOrcamentoAsync(documento, placa));
 
     /// <summary>
     /// Rejeita o orçamento da OS do cliente que está aguardando decisão, identificado pelo CPF/CNPJ.
     /// Se o cliente tiver mais de uma OS aguardando, informe a placa do veículo.
     /// </summary>
     [HttpPost("{documento}/rejeitar-orcamento")]
-    public Task<IActionResult> RejeitarOrcamento(string documento, [FromQuery] string? placa = null)
-        => ExecutarAsync(async () => Ok(await _service.RejeitarOrcamentoAsync(documento, placa)));
+    public async Task<IActionResult> RejeitarOrcamento(string documento, [FromQuery] string? placa = null)
+        => Ok(await _service.RejeitarOrcamentoAsync(documento, placa));
 
     [HttpPost("{id:int}/iniciar-execucao")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> IniciarExecucao(int id)
-        => ExecutarAsync(async () => Ok(await _service.IniciarExecucaoAsync(id)));
+    public async Task<IActionResult> IniciarExecucao(int id)
+        => Ok(await _service.IniciarExecucaoAsync(id));
 
     [HttpPost("{id:int}/finalizar")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> Finalizar(int id)
-        => ExecutarAsync(async () => Ok(await _service.FinalizarAsync(id)));
+    public async Task<IActionResult> Finalizar(int id)
+        => Ok(await _service.FinalizarAsync(id));
 
     [HttpPost("{id:int}/entregar")]
     [Authorize(Roles = AdministradorOuMecanico)]
-    public Task<IActionResult> Entregar(int id)
-        => ExecutarAsync(async () => Ok(await _service.EntregarAsync(id)));
+    public async Task<IActionResult> Entregar(int id)
+        => Ok(await _service.EntregarAsync(id));
 }

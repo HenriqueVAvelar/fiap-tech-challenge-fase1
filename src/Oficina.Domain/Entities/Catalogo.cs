@@ -1,4 +1,4 @@
-﻿using Oficina.Domain.Enums;
+using Oficina.Domain.Enums;
 
 namespace Oficina.Domain.Entities;
 
@@ -41,9 +41,9 @@ public class Catalogo
     private static void ValidarInvariantes(string nome, decimal preco)
     {
         if (string.IsNullOrWhiteSpace(nome))
-            throw new ArgumentException("O nome do item de catálogo é obrigatório.", nameof(nome));
+            throw new ValidacaoDominioException("O nome do item de catálogo é obrigatório.", nameof(nome));
 
         if (preco < 0)
-            throw new ArgumentException("O preço do item de catálogo não pode ser negativo.", nameof(preco));
+            throw new ValidacaoDominioException("O preço do item de catálogo não pode ser negativo.", nameof(preco));
     }
 }

@@ -36,12 +36,7 @@ public class ServicoService : IServicoService
     {
         Validar(dto);
 
-        var servico = new Servico
-        {
-            Descricao = dto.Descricao.Trim(),
-            Valor = dto.Valor,
-            Ativo = dto.Ativo
-        };
+        var servico = new Servico(dto.Descricao, dto.Valor, dto.Ativo);
 
         await _repository.AdicionarAsync(servico);
 
@@ -57,9 +52,7 @@ public class ServicoService : IServicoService
 
         Validar(dto);
 
-        servico.Descricao = dto.Descricao.Trim();
-        servico.Valor = dto.Valor;
-        servico.Ativo = dto.Ativo;
+        servico.Atualizar(dto.Descricao, dto.Valor, dto.Ativo);
 
         await _repository.AtualizarAsync(servico);
 
@@ -82,9 +75,9 @@ public class ServicoService : IServicoService
     private static void Validar(ServicoInputDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Descricao))
-            throw new ArgumentException("A descrição do serviço é obrigatória.", nameof(dto));
+            throw new ValidacaoAplicacaoException("A descrição do serviço é obrigatória.", nameof(dto));
 
         if (dto.Valor < 0)
-            throw new ArgumentException("O valor do serviço não pode ser negativo.", nameof(dto));
+            throw new ValidacaoAplicacaoException("O valor do serviço não pode ser negativo.", nameof(dto));
     }
 }

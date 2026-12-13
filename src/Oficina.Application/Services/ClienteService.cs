@@ -1,6 +1,7 @@
 using AutoMapper;
 using Oficina.Application.DTOs;
 using Oficina.Application.Interfaces;
+using Oficina.Application.Validation;
 using Oficina.Domain.Entities;
 using Oficina.Domain.Interfaces;
 using Oficina.Domain.ValueObjects;
@@ -35,6 +36,7 @@ public class ClienteService : IClienteService
 
     public async Task<ClienteDto> CriarAsync(ClienteInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         var documento = new Documento(dto.Documento);
         await GarantirDocumentoDisponivelAsync(documento);
 
@@ -47,6 +49,7 @@ public class ClienteService : IClienteService
 
     public async Task<bool> AtualizarAsync(string documento, ClienteInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         var cliente = await _repository.ObterPorDocumentoAsync(new Documento(documento).Numero);
 
         if (cliente is null)

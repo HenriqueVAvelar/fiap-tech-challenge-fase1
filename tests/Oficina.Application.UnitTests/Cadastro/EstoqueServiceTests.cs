@@ -1,3 +1,4 @@
+using Oficina.Application.Exceptions;
 using Oficina.Application.DTOs;
 using Oficina.Application.Services;
 using Oficina.Application.UnitTests.Fakes;
@@ -46,7 +47,7 @@ public class EstoqueServiceTests
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoQuantidadeNegativa()
     {
-        await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>(() => CriarEstoque(-1));
+        await Assert.ThrowsAnyAsync<ValidacaoAplicacaoException>(() => CriarEstoque(-1));
     }
 
     [Fact]
@@ -73,7 +74,7 @@ public class EstoqueServiceTests
     {
         var criado = await CriarEstoque();
 
-        await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>(() =>
+        await Assert.ThrowsAnyAsync<ValidacaoAplicacaoException>(() =>
             _service.AtualizarAsync(criado.Id, new EstoqueUpdateInputDto { Quantidade = -1 }));
         Assert.Equal(10, _repository.Estoques.Single().Quantidade);
     }

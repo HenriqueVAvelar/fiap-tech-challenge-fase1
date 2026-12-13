@@ -8,7 +8,7 @@ public class CatalogoInputDto
     [Required]
     public string Nome { get; set; } = string.Empty;
 
-    [Required]
+    [Range(0, 999999999.99, ErrorMessage = "O preço não pode ser negativo.")]
     public decimal Preco { get; set; }
 
     [Required]

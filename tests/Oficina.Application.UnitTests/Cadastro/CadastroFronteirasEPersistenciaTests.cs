@@ -1,3 +1,4 @@
+using Oficina.Application.Exceptions;
 using AutoMapper;
 using Microsoft.Extensions.Logging.Abstractions;
 using Oficina.Application.DTOs;
@@ -60,7 +61,7 @@ public class CadastroFronteirasEPersistenciaTests
         var (service, repositorio) = CriarEstoqueService();
         var criado = await service.CriarAsync(new EstoqueInputDto { CatalogoId = 1, Quantidade = 5 });
 
-        var ex = await Assert.ThrowsAnyAsync<ArgumentOutOfRangeException>(
+        var ex = await Assert.ThrowsAnyAsync<ValidacaoAplicacaoException>(
             () => service.AtualizarAsync(criado.Id, new EstoqueUpdateInputDto { Quantidade = -1 }));
 
         Assert.Contains("A quantidade não pode ser negativa.", ex.Message);

@@ -4,7 +4,7 @@ namespace Oficina.Application.DTOs;
 
 public class VeiculoInputDto
 {
-    [Required]
+    [Range(1, int.MaxValue, ErrorMessage = "O cliente informado é inválido.")]
     public int ClienteId { get; set; }
 
     [Required]

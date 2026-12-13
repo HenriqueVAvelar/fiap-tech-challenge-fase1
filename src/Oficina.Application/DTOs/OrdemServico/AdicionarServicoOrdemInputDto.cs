@@ -4,6 +4,6 @@ namespace Oficina.Application.DTOs.OrdemServico;
 
 public class AdicionarServicoOrdemInputDto
 {
-    [Required]
+    [Range(1, int.MaxValue, ErrorMessage = "O serviço informado é inválido.")]
     public int ServicoId { get; set; }
 }

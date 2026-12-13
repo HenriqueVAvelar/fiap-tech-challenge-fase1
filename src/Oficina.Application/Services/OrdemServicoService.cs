@@ -1,5 +1,6 @@
 using Oficina.Application.DTOs.OrdemServico;
 using Oficina.Application.Interfaces;
+using Oficina.Application.Validation;
 using Oficina.Domain.Entities;
 using Oficina.Domain.Enums;
 using Oficina.Domain.Interfaces;
@@ -57,6 +58,7 @@ public class OrdemServicoService : IOrdemServicoService
     public async Task<OrdemServicoDto> CriarAsync(
         CriarOrdemServicoInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var documento = new Documento(input.Documento);
         var placa = new Placa(input.Placa);
 
@@ -95,6 +97,7 @@ public class OrdemServicoService : IOrdemServicoService
         int ordemServicoId,
         AdicionarServicoOrdemInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var ordem = await ObterOrdemAsync(ordemServicoId);
 
         var servico =
@@ -134,6 +137,7 @@ public class OrdemServicoService : IOrdemServicoService
         int ordemServicoId,
         AdicionarPecaInsumoOrdemInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var ordem = await ObterOrdemAsync(ordemServicoId);
 
         var item =
@@ -165,6 +169,7 @@ public class OrdemServicoService : IOrdemServicoService
         int ordemServicoId,
         RegistrarConsumoOrdemInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var ordem = await ObterOrdemAsync(ordemServicoId);
 
         var itens = ordem.RegistrarConsumoPecasInsumos(input.ItensIds);

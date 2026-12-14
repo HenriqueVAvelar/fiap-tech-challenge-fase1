@@ -8,4 +8,9 @@ namespace Oficina.Api.Controllers;
 /// </summary>
 public abstract class ApiControllerBase : ControllerBase
 {
+    /// <summary>
+    /// Documento recebido na rota. A máscara do CNPJ contém "/", que chega codificada ("%2F")
+    /// e o ASP.NET Core não a decodifica no parâmetro de rota; aqui ela é restaurada.
+    /// </summary>
+    protected static string DocumentoDaRota(string documento) => Uri.UnescapeDataString(documento);
 }

@@ -4,10 +4,10 @@ namespace Oficina.Application.DTOs;
 
 public class ClienteInputDto
 {
-    [Required]
+    [Required(ErrorMessage = "O nome é obrigatório.")]
     public string Nome { get; set; } = string.Empty;
 
     /// <summary>CPF (11 dígitos) ou CNPJ (14 dígitos), com ou sem máscara.</summary>
-    [Required]
+    [Required(ErrorMessage = "O documento é obrigatório.")]
     public string Documento { get; set; } = string.Empty;
 }

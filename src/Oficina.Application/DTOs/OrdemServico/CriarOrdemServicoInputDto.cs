@@ -4,9 +4,9 @@ namespace Oficina.Application.DTOs.OrdemServico;
 
 public class CriarOrdemServicoInputDto
 {
-    [Required]
+    [Required(ErrorMessage = "O documento é obrigatório.")]
     public string Documento { get; set; } = string.Empty;
 
-    [Required]
+    [Required(ErrorMessage = "A placa é obrigatória.")]
     public string Placa { get; set; } = string.Empty;
 }

@@ -29,7 +29,7 @@ public class OrdensServicoController : ApiControllerBase
     [HttpGet("{documento}")]
     [AllowAnonymous]
     public async Task<IActionResult> GetByDocumento(string documento)
-        => Ok(await _service.ObterPorDocumentoAsync(documento));
+        => Ok(await _service.ObterPorDocumentoAsync(DocumentoDaRota(documento)));
 
     [HttpPost]
     [Authorize(Roles = AdministradorOuMecanico)]
@@ -83,7 +83,7 @@ public class OrdensServicoController : ApiControllerBase
     /// </summary>
     [HttpPost("{documento}/aprovar-orcamento")]
     public async Task<IActionResult> AprovarOrcamento(string documento, [FromQuery] string? placa = null)
-        => Ok(await _service.AprovarOrcamentoAsync(documento, placa));
+        => Ok(await _service.AprovarOrcamentoAsync(DocumentoDaRota(documento), placa));
 
     /// <summary>
     /// Rejeita o orçamento da OS do cliente que está aguardando decisão, identificado pelo CPF/CNPJ.
@@ -91,7 +91,7 @@ public class OrdensServicoController : ApiControllerBase
     /// </summary>
     [HttpPost("{documento}/rejeitar-orcamento")]
     public async Task<IActionResult> RejeitarOrcamento(string documento, [FromQuery] string? placa = null)
-        => Ok(await _service.RejeitarOrcamentoAsync(documento, placa));
+        => Ok(await _service.RejeitarOrcamentoAsync(DocumentoDaRota(documento), placa));
 
     [HttpPost("{id:int}/iniciar-execucao")]
     [Authorize(Roles = AdministradorOuMecanico)]

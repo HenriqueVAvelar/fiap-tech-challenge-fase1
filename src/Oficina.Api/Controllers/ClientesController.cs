@@ -25,7 +25,7 @@ public class ClientesController : ApiControllerBase
     [HttpGet("{documento}")]
     public async Task<IActionResult> GetByDocumento(string documento)
     {
-        var result = await _service.ObterPorDocumentoAsync(documento);
+        var result = await _service.ObterPorDocumentoAsync(DocumentoDaRota(documento));
 
         return result is null ? NotFound() : Ok(result);
     }
@@ -42,10 +42,10 @@ public class ClientesController : ApiControllerBase
     [HttpPut("{documento}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
     public async Task<IActionResult> Update(string documento, [FromBody] ClienteInputDto cliente)
-        => await _service.AtualizarAsync(documento, cliente) ? NoContent() : NotFound();
+        => await _service.AtualizarAsync(DocumentoDaRota(documento), cliente) ? NoContent() : NotFound();
 
     [HttpDelete("{documento}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
     public async Task<IActionResult> Delete(string documento)
-        => await _service.RemoverAsync(documento) ? NoContent() : NotFound();
+        => await _service.RemoverAsync(DocumentoDaRota(documento)) ? NoContent() : NotFound();
 }

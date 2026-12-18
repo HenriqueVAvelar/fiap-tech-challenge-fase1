@@ -33,22 +33,22 @@ public class ItemPecaInsumo
         decimal valorUnitario)
     {
         if (catalogoId <= 0)
-            throw new ArgumentOutOfRangeException(
+            throw new ValidacaoDominioIntervaloException(
                 nameof(catalogoId),
                 "O item de catálogo informado é inválido.");
 
         if (string.IsNullOrWhiteSpace(nome))
-            throw new ArgumentException(
+            throw new ValidacaoDominioException(
                 "O nome da peça ou insumo é obrigatório.",
                 nameof(nome));
 
         if (quantidade <= 0)
-            throw new ArgumentOutOfRangeException(
+            throw new ValidacaoDominioIntervaloException(
                 nameof(quantidade),
                 "A quantidade deve ser maior que zero.");
 
         if (valorUnitario < 0)
-            throw new ArgumentOutOfRangeException(
+            throw new ValidacaoDominioIntervaloException(
                 nameof(valorUnitario),
                 "O valor unitário não pode ser negativo.");
 
@@ -63,7 +63,7 @@ public class ItemPecaInsumo
     internal void MarcarComoConsumido()
     {
         if (Consumido)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "O consumo desta peça ou insumo já foi registrado.");
 
         Consumido = true;

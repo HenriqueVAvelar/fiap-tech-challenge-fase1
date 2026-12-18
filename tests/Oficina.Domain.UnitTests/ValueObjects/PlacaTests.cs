@@ -24,7 +24,7 @@ public class PlacaTests
     [InlineData("   ")]
     public void DeveLancarExcecao_QuandoVazia(string? valor)
     {
-        Assert.Throws<ArgumentException>(() => new Placa(valor!));
+        Assert.ThrowsAny<ArgumentException>(() => new Placa(valor!));
     }
 
     [Theory]
@@ -35,6 +35,6 @@ public class PlacaTests
     [InlineData("ABC1DD3")]
     public void DeveLancarExcecao_QuandoFormatoInvalido(string valor)
     {
-        Assert.Throws<ArgumentException>(() => new Placa(valor));
+        Assert.ThrowsAny<ArgumentException>(() => new Placa(valor));
     }
 }

@@ -21,7 +21,7 @@ public class UsuarioTests
     [InlineData("senha 123")]
     public void ValidarSenha_DeveLancarExcecao_QuandoSemCaractereEspecial(string senha)
     {
-        Assert.Throws<ArgumentException>(() => Usuario.ValidarSenha(senha));
+        Assert.ThrowsAny<ArgumentException>(() => Usuario.ValidarSenha(senha));
     }
 
     [Fact]
@@ -41,14 +41,14 @@ public class UsuarioTests
     [InlineData("Nome", "user", "")]
     public void Criar_DeveLancarExcecao_QuandoCampoObrigatorioInvalido(string nome, string userName, string hash)
     {
-        Assert.Throws<ArgumentException>(() =>
+        Assert.ThrowsAny<ArgumentException>(() =>
             new Usuario(nome, userName, hash, EnumsUsuario.PerfilUsuario.Administrador));
     }
 
     [Fact]
     public void Criar_DeveLancarExcecao_QuandoPerfilNaoPertenceAoEnum()
     {
-        Assert.Throws<ArgumentException>(() =>
+        Assert.ThrowsAny<ArgumentException>(() =>
             new Usuario("Nome", "user", "hash", (EnumsUsuario.PerfilUsuario)99));
     }
 }

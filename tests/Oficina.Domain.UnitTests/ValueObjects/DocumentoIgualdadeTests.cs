@@ -65,6 +65,6 @@ public class DocumentoIgualdadeTests
     [Fact]
     public void DeveLancarExcecao_QuandoNaoHouverDigitosNaEntrada()
     {
-        Assert.Throws<ArgumentException>(() => new Documento("abc.def.ghi-jk"));
+        Assert.ThrowsAny<ArgumentException>(() => new Documento("abc.def.ghi-jk"));
     }
 }

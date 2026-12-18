@@ -1,6 +1,7 @@
 using AutoMapper;
 using Oficina.Application.DTOs.Usuario;
 using Oficina.Application.Interfaces;
+using Oficina.Application.Validation;
 using Oficina.Domain.Entities;
 using Oficina.Domain.Interfaces;
 
@@ -36,6 +37,7 @@ public class UsuarioService : IUsuarioService
 
     public async Task<UsuarioDto> CriarAsync(UsuarioInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         Usuario.ValidarSenha(dto.Senha);
         await GarantirUserNameDisponivelAsync(dto.UserName);
 
@@ -52,6 +54,7 @@ public class UsuarioService : IUsuarioService
 
     public async Task<bool> AtualizarAsync(int id, UsuarioUpdateInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         var usuario = await _repository.ObterPorIdAsync(id);
 
         if (usuario is null)
@@ -90,6 +93,6 @@ public class UsuarioService : IUsuarioService
         var normalizado = userName.Trim();
 
         if (await _repository.UserNameExisteAsync(normalizado, ignorarId))
-            throw new InvalidOperationException($"O UserName '{normalizado}' já está em uso.");
+            throw new ConflitoAplicacaoException($"O UserName '{normalizado}' já está em uso.");
     }
 }

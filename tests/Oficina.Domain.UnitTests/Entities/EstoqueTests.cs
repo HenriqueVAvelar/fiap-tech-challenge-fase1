@@ -1,4 +1,4 @@
-﻿using Oficina.Domain.Entities;
+using Oficina.Domain.Entities;
 
 namespace Oficina.Domain.UnitTests.Entities;
 
@@ -21,7 +21,7 @@ public class EstoqueTests
     {
         var estoque = new Estoque(10);
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => estoque.RegistrarEntrada(quantidade));
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(() => estoque.RegistrarEntrada(quantidade));
     }
 
     [Theory]
@@ -60,7 +60,7 @@ public class EstoqueTests
     {
         var estoque = new Estoque(10);
 
-        Assert.Throws<InvalidOperationException>(() => estoque.Consumir(11));
+        Assert.ThrowsAny<InvalidOperationException>(() => estoque.Consumir(11));
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public class EstoqueTests
     {
         var estoque = new Estoque(10);
 
-        Assert.Throws<InvalidOperationException>(() => estoque.Consumir(11));
+        Assert.ThrowsAny<InvalidOperationException>(() => estoque.Consumir(11));
 
         Assert.Equal(10, estoque.Quantidade);
     }
@@ -80,12 +80,12 @@ public class EstoqueTests
     {
         var estoque = new Estoque(10);
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => estoque.Consumir(quantidade));
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(() => estoque.Consumir(quantidade));
     }
 
     [Fact]
     public void Construtor_DeveLancarExcecao_QuandoAQuantidadeInicialForNegativa()
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Estoque(-1));
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(() => new Estoque(-1));
     }
 }

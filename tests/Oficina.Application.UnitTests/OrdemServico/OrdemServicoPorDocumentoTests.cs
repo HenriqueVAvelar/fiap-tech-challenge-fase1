@@ -69,7 +69,7 @@ public class OrdemServicoPorDocumentoTests
     [Fact]
     public async Task Criar_DeveLancarKeyNotFound_QuandoNaoExisteClienteComODocumento()
     {
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.CriarAsync(Pedido("111.444.777-35", PlacaMaria)));
 
         Assert.Empty(_ordens.Itens);
@@ -78,7 +78,7 @@ public class OrdemServicoPorDocumentoTests
     [Fact]
     public async Task Criar_DeveLancarKeyNotFound_QuandoNaoExisteVeiculoComAPlaca()
     {
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.CriarAsync(Pedido(CpfMaria, "XYZ9K88")));
 
         Assert.Empty(_ordens.Itens);
@@ -87,7 +87,7 @@ public class OrdemServicoPorDocumentoTests
     [Fact]
     public async Task Criar_DeveLancarInvalidOperation_QuandoOVeiculoNaoPertenceAoCliente()
     {
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.CriarAsync(Pedido(CpfMaria, "DTY0911")));
 
         Assert.Empty(_ordens.Itens);
@@ -100,7 +100,7 @@ public class OrdemServicoPorDocumentoTests
     [InlineData(CpfMaria, "1234567")]
     public async Task Criar_DeveLancarArgumentException_QuandoDocumentoOuPlacaSaoInvalidos(string documento, string placa)
     {
-        await Assert.ThrowsAsync<ArgumentException>(
+        await Assert.ThrowsAnyAsync<ArgumentException>(
             () => _service.CriarAsync(Pedido(documento, placa)));
 
         Assert.Empty(_ordens.Itens);
@@ -136,7 +136,7 @@ public class OrdemServicoPorDocumentoTests
     [Fact]
     public async Task ObterPorDocumento_DeveLancarKeyNotFound_QuandoNaoExisteClienteComODocumento()
     {
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.ObterPorDocumentoAsync("111.444.777-35"));
     }
 
@@ -146,7 +146,7 @@ public class OrdemServicoPorDocumentoTests
     [InlineData("abc")]
     public async Task ObterPorDocumento_DeveLancarArgumentException_QuandoDocumentoInvalido(string documento)
     {
-        await Assert.ThrowsAsync<ArgumentException>(
+        await Assert.ThrowsAnyAsync<ArgumentException>(
             () => _service.ObterPorDocumentoAsync(documento));
     }
     #endregion
@@ -210,7 +210,7 @@ public class OrdemServicoPorDocumentoTests
         var primeira = CriarOrdemAguardandoDecisao(10, 7, 1);
         var segunda = CriarOrdemAguardandoDecisao(10, 9, 2);
 
-        var erro = await Assert.ThrowsAsync<InvalidOperationException>(
+        var erro = await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AprovarOrcamentoAsync(CpfMaria));
         Assert.Contains("placa", erro.Message);
         Assert.Equal(0, _ordens.Atualizacoes);
@@ -227,7 +227,7 @@ public class OrdemServicoPorDocumentoTests
         // OS ainda "Recebida": o orçamento nem foi disponibilizado
         _ordens.Itens.Add(DefinirId(new Ordem(10, 7), 1));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AprovarOrcamentoAsync(CpfMaria));
     }
 
@@ -237,7 +237,7 @@ public class OrdemServicoPorDocumentoTests
         CriarOrdemAguardandoDecisao(10, 7, 1);
         await _service.AprovarOrcamentoAsync(CpfMaria);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.RejeitarOrcamentoAsync(CpfMaria));
     }
 
@@ -247,7 +247,7 @@ public class OrdemServicoPorDocumentoTests
         CriarOrdemAguardandoDecisao(10, 7, 1);
 
         // DTY0911 existe, mas é do João e não tem OS aguardando decisão da Maria
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.AprovarOrcamentoAsync(CpfMaria, "DTY0911"));
     }
 
@@ -256,9 +256,9 @@ public class OrdemServicoPorDocumentoTests
     {
         CriarOrdemAguardandoDecisao(10, 7, 1);
 
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.AprovarOrcamentoAsync("111.444.777-35"));
-        await Assert.ThrowsAsync<KeyNotFoundException>(
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(
             () => _service.AprovarOrcamentoAsync(CpfMaria, "XYZ9K88"));
     }
 
@@ -270,7 +270,7 @@ public class OrdemServicoPorDocumentoTests
     {
         CriarOrdemAguardandoDecisao(10, 7, 1);
 
-        await Assert.ThrowsAsync<ArgumentException>(
+        await Assert.ThrowsAnyAsync<ArgumentException>(
             () => _service.RejeitarOrcamentoAsync(documento, placa));
     }
     #endregion

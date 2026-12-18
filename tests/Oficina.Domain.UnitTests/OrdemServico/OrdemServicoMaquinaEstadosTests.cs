@@ -39,7 +39,7 @@ public class OrdemServicoMaquinaEstadosTests
 
     private static void AssertStatusInvalido(Action acao, EnumsOrdemServico.StatusOrdemServico status)
     {
-        var ex = Assert.Throws<InvalidOperationException>(acao);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(acao);
         Assert.Equal($"Operação inválida para uma Ordem de Serviço com status '{status}'.", ex.Message);
     }
 
@@ -82,7 +82,7 @@ public class OrdemServicoMaquinaEstadosTests
     {
         var ordem = EmDiagnostico();
 
-        var ex = Assert.Throws<InvalidOperationException>(ordem.DisponibilizarOrcamento);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.DisponibilizarOrcamento);
 
         Assert.Equal("O orçamento ainda não foi gerado.", ex.Message);
         Assert.Equal(EnumsOrdemServico.StatusOrdemServico.EmDiagnostico, ordem.Status);
@@ -112,7 +112,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = AguardandoAprovacao();
         ordem.AprovarOrcamento();
 
-        var ex = Assert.Throws<InvalidOperationException>(ordem.AprovarOrcamento);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.AprovarOrcamento);
 
         Assert.Equal("Somente um orçamento pendente pode ser aprovado.", ex.Message);
     }
@@ -123,7 +123,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = AguardandoAprovacao();
         ordem.RejeitarOrcamento();
 
-        var ex = Assert.Throws<InvalidOperationException>(ordem.RejeitarOrcamento);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.RejeitarOrcamento);
 
         Assert.Equal("Somente um orçamento pendente pode ser rejeitado.", ex.Message);
     }
@@ -133,7 +133,7 @@ public class OrdemServicoMaquinaEstadosTests
     {
         var ordem = AguardandoAprovacao();
 
-        var ex = Assert.Throws<InvalidOperationException>(ordem.IniciarExecucao);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.IniciarExecucao);
 
         Assert.Equal("A execução somente pode ser iniciada após a aprovação do orçamento.", ex.Message);
         Assert.Equal(EnumsOrdemServico.StatusOrdemServico.AguardandoAprovacao, ordem.Status);
@@ -145,7 +145,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = AguardandoAprovacao();
         ordem.RejeitarOrcamento();
 
-        Assert.Throws<InvalidOperationException>(ordem.IniciarExecucao);
+        Assert.ThrowsAny<InvalidOperationException>(ordem.IniciarExecucao);
         Assert.Equal(EnumsOrdemServico.StatusOrdemServico.AguardandoAprovacao, ordem.Status);
         Assert.Null(ordem.DataInicioExecucao);
     }
@@ -182,7 +182,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = EmDiagnostico();
         ordem.ConcluirDiagnostico();
 
-        var ex = Assert.Throws<InvalidOperationException>(ordem.ConcluirDiagnostico);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.ConcluirDiagnostico);
 
         Assert.Equal("O diagnóstico já foi concluído.", ex.Message);
     }
@@ -204,7 +204,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = EmDiagnostico();
         ordem.AdicionarServico(1, "Revisão", 100m);
 
-        var ex = Assert.Throws<InvalidOperationException>(ordem.GerarOrcamento);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.GerarOrcamento);
 
         Assert.Equal("O diagnóstico deve ser concluído antes da geração do orçamento.", ex.Message);
     }
@@ -215,7 +215,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = EmDiagnostico();
         ordem.ConcluirDiagnostico();
 
-        var ex = Assert.Throws<InvalidOperationException>(ordem.GerarOrcamento);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.GerarOrcamento);
 
         Assert.Equal("A Ordem de Serviço deve possuir pelo menos um serviço.", ex.Message);
     }
@@ -226,7 +226,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = ComOrcamento();
 
         // O status continua EmDiagnostico até o orçamento ser disponibilizado
-        var ex = Assert.Throws<InvalidOperationException>(ordem.GerarOrcamento);
+        var ex = Assert.ThrowsAny<InvalidOperationException>(ordem.GerarOrcamento);
 
         Assert.Equal("Já existe um orçamento para esta Ordem de Serviço.", ex.Message);
     }
@@ -236,7 +236,7 @@ public class OrdemServicoMaquinaEstadosTests
     {
         var ordem = ComOrcamento();
 
-        var ex = Assert.Throws<InvalidOperationException>(() => ordem.AdicionarServico(2, "Outro", 10m));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => ordem.AdicionarServico(2, "Outro", 10m));
 
         Assert.Equal("Não é possível adicionar serviços após a geração do orçamento.", ex.Message);
     }
@@ -246,7 +246,7 @@ public class OrdemServicoMaquinaEstadosTests
     {
         var ordem = ComOrcamento();
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => ordem.AdicionarPecaInsumo(1, "Filtro", EnumsConsumivel.TipoConsumivel.Peca, 1, 10m));
 
         Assert.Equal("Não é possível adicionar peças ou insumos após a geração do orçamento.", ex.Message);
@@ -258,7 +258,7 @@ public class OrdemServicoMaquinaEstadosTests
         var ordem = EmExecucao();
         ordem.Finalizar();
 
-        Assert.Throws<InvalidOperationException>(() => ordem.AdicionarServico(2, "Outro", 10m));
+        Assert.ThrowsAny<InvalidOperationException>(() => ordem.AdicionarServico(2, "Outro", 10m));
     }
     #endregion
 
@@ -279,7 +279,7 @@ public class OrdemServicoMaquinaEstadosTests
     {
         var ordem = EmDiagnostico();
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => ordem.AdicionarServico(1, "Revisão", -0.01m));
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(() => ordem.AdicionarServico(1, "Revisão", -0.01m));
     }
 
     [Fact]
@@ -299,7 +299,7 @@ public class OrdemServicoMaquinaEstadosTests
     {
         var ordem = EmDiagnostico();
 
-        Assert.Throws<ArgumentOutOfRangeException>(
+        Assert.ThrowsAny<ArgumentOutOfRangeException>(
             () => ordem.AdicionarPecaInsumo(1, "Filtro", EnumsConsumivel.TipoConsumivel.Peca, 1, -0.01m));
     }
 

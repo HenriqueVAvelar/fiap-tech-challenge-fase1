@@ -1,35 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Oficina.Api.Controllers;
 
 /// <summary>
-/// Base dos controllers: o método ExecutarAsync roda a ação e transforma as exceções
-/// de regra de negócio em respostas HTTP, evitando um try/catch em cada endpoint.
+/// Base dos controllers. O tratamento de exceções de negócio (400, 404 e 409)
+/// é feito pelo <see cref="Middleware.TratamentoErrosMiddleware"/>.
 /// </summary>
 public abstract class ApiControllerBase : ControllerBase
 {
-    protected async Task<IActionResult> ExecutarAsync(Func<Task<IActionResult>> acao)
-    {
-        try
-        {
-            return await acao();
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(ex.Message);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-        catch (InvalidOperationException ex)
-        {
-            return Conflict(ex.Message);
-        }
-        catch (DbUpdateException)
-        {
-            return Conflict("A operação conflita com dados existentes (registro duplicado ou em uso por outro cadastro).");
-        }
-    }
+    /// <summary>
+    /// Documento recebido na rota. A máscara do CNPJ contém "/", que chega codificada ("%2F")
+    /// e o ASP.NET Core não a decodifica no parâmetro de rota; aqui ela é restaurada.
+    /// </summary>
+    protected static string DocumentoDaRota(string documento) => Uri.UnescapeDataString(documento);
 }

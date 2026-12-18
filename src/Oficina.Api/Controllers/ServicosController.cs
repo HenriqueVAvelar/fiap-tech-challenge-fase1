@@ -32,23 +32,20 @@ public class ServicosController : ApiControllerBase
 
     [HttpPost]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Create([FromBody] ServicoInputDto servico)
-        => ExecutarAsync(async () =>
-        {
-            var criado = await _service.CriarAsync(servico);
+    public async Task<IActionResult> Create([FromBody] ServicoInputDto servico)
+    {
+        var criado = await _service.CriarAsync(servico);
 
-            return CreatedAtAction(nameof(GetById), new { id = criado.Id }, criado);
-        });
+        return CreatedAtAction(nameof(GetById), new { id = criado.Id }, criado);
+    }
 
     [HttpPut("{id:int}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Update(int id, [FromBody] ServicoInputDto servico)
-        => ExecutarAsync(async () =>
-            await _service.AtualizarAsync(id, servico) ? NoContent() : NotFound());
+    public async Task<IActionResult> Update(int id, [FromBody] ServicoInputDto servico)
+        => await _service.AtualizarAsync(id, servico) ? NoContent() : NotFound();
 
     [HttpDelete("{id:int}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Delete(int id)
-        => ExecutarAsync(async () =>
-            await _service.RemoverAsync(id) ? NoContent() : NotFound());
+    public async Task<IActionResult> Delete(int id)
+        => await _service.RemoverAsync(id) ? NoContent() : NotFound();
 }

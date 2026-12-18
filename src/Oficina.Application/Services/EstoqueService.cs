@@ -1,6 +1,7 @@
 using AutoMapper;
 using Oficina.Application.DTOs;
 using Oficina.Application.Interfaces;
+using Oficina.Application.Validation;
 using Oficina.Domain.Entities;
 using Oficina.Domain.Interfaces;
 
@@ -36,13 +37,11 @@ public class EstoqueService : IEstoqueService
 
     public async Task<EstoqueDto> CriarAsync(EstoqueInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         if (await _catalogoRepository.ObterPorIdAsync(dto.CatalogoId) is null)
-            throw new KeyNotFoundException($"Item de catálogo {dto.CatalogoId} não encontrado.");
+            throw new RecursoNaoEncontradoException($"Item de catálogo {dto.CatalogoId} não encontrado.");
 
-        var estoque = new Estoque(dto.Quantidade)
-        {
-            CatalogoId = dto.CatalogoId
-        };
+        var estoque = new Estoque(dto.CatalogoId, dto.Quantidade);
 
         await _repository.AdicionarAsync(estoque);
 
@@ -51,15 +50,13 @@ public class EstoqueService : IEstoqueService
 
     public async Task<bool> AtualizarAsync(int id, EstoqueUpdateInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         var estoque = await _repository.ObterPorIdAsync(id);
 
         if (estoque is null)
             return false;
 
-        if (dto.Quantidade < 0)
-            throw new ArgumentOutOfRangeException(nameof(dto), "A quantidade não pode ser negativa.");
-
-        estoque.Quantidade = dto.Quantidade;
+        estoque.DefinirQuantidade(dto.Quantidade);
 
         await _repository.AtualizarAsync(estoque);
 

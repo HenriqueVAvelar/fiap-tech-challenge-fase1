@@ -1,6 +1,7 @@
 using AutoMapper;
 using Oficina.Application.DTOs;
 using Oficina.Application.Interfaces;
+using Oficina.Application.Validation;
 using Oficina.Domain.Entities;
 using Oficina.Domain.Interfaces;
 
@@ -34,14 +35,8 @@ public class ServicoService : IServicoService
 
     public async Task<ServicoDto> CriarAsync(ServicoInputDto dto)
     {
-        Validar(dto);
-
-        var servico = new Servico
-        {
-            Descricao = dto.Descricao.Trim(),
-            Valor = dto.Valor,
-            Ativo = dto.Ativo
-        };
+        ValidadorDeEntrada.Validar(dto);
+        var servico = new Servico(dto.Descricao, dto.Valor, dto.Ativo);
 
         await _repository.AdicionarAsync(servico);
 
@@ -50,16 +45,13 @@ public class ServicoService : IServicoService
 
     public async Task<bool> AtualizarAsync(int id, ServicoInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         var servico = await _repository.ObterPorIdAsync(id);
 
         if (servico is null)
             return false;
 
-        Validar(dto);
-
-        servico.Descricao = dto.Descricao.Trim();
-        servico.Valor = dto.Valor;
-        servico.Ativo = dto.Ativo;
+        servico.Atualizar(dto.Descricao, dto.Valor, dto.Ativo);
 
         await _repository.AtualizarAsync(servico);
 
@@ -78,13 +70,4 @@ public class ServicoService : IServicoService
         return true;
     }
     #endregion
-
-    private static void Validar(ServicoInputDto dto)
-    {
-        if (string.IsNullOrWhiteSpace(dto.Descricao))
-            throw new ArgumentException("A descrição do serviço é obrigatória.", nameof(dto));
-
-        if (dto.Valor < 0)
-            throw new ArgumentException("O valor do serviço não pode ser negativo.", nameof(dto));
-    }
 }

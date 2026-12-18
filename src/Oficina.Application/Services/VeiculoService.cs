@@ -1,6 +1,7 @@
 using AutoMapper;
 using Oficina.Application.DTOs;
 using Oficina.Application.Interfaces;
+using Oficina.Application.Validation;
 using Oficina.Domain.Entities;
 using Oficina.Domain.Interfaces;
 using Oficina.Domain.ValueObjects;
@@ -37,6 +38,7 @@ public class VeiculoService : IVeiculoService
 
     public async Task<VeiculoDto> CriarAsync(VeiculoInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         await GarantirClienteExisteAsync(dto.ClienteId);
 
         var placa = new Placa(dto.Placa);
@@ -51,6 +53,7 @@ public class VeiculoService : IVeiculoService
 
     public async Task<bool> AtualizarAsync(string placa, VeiculoInputDto dto)
     {
+        ValidadorDeEntrada.Validar(dto);
         var veiculo = await _repository.ObterPorPlacaAsync(new Placa(placa).Valor);
 
         if (veiculo is null)
@@ -61,11 +64,7 @@ public class VeiculoService : IVeiculoService
         var novaPlaca = new Placa(dto.Placa);
         await GarantirPlacaDisponivelAsync(novaPlaca, veiculo.Id);
 
-        veiculo.ClienteId = dto.ClienteId;
-        veiculo.Placa = novaPlaca;
-        veiculo.Marca = dto.Marca.Trim();
-        veiculo.Modelo = dto.Modelo.Trim();
-        veiculo.Ano = dto.Ano;
+        veiculo.Atualizar(dto.ClienteId, novaPlaca, dto.Marca.Trim(), dto.Modelo.Trim(), dto.Ano);
 
         await _repository.AtualizarAsync(veiculo);
 
@@ -88,12 +87,12 @@ public class VeiculoService : IVeiculoService
     private async Task GarantirPlacaDisponivelAsync(Placa placa, int? ignorarId = null)
     {
         if (await _repository.PlacaExisteAsync(placa.Valor, ignorarId))
-            throw new InvalidOperationException($"Já existe um veículo com a placa '{placa.Valor}'.");
+            throw new ConflitoAplicacaoException($"Já existe um veículo com a placa '{placa.Valor}'.");
     }
 
     private async Task GarantirClienteExisteAsync(int clienteId)
     {
         if (await _clienteRepository.ObterPorIdAsync(clienteId) is null)
-            throw new KeyNotFoundException($"Cliente {clienteId} não encontrado.");
+            throw new RecursoNaoEncontradoException($"Cliente {clienteId} não encontrado.");
     }
 }

@@ -25,7 +25,7 @@ public class Documento : IEquatable<Documento>
     public Documento(string valor)
     {
         if (string.IsNullOrWhiteSpace(valor))
-            throw new ArgumentException("O documento não pode ser vazio.", nameof(valor));
+            throw new ValidacaoDominioException("O documento não pode ser vazio.", nameof(valor));
 
         var numero = new string(valor.Where(char.IsDigit).ToArray());
 
@@ -33,16 +33,16 @@ public class Documento : IEquatable<Documento>
         {
             11 => EnumsDocumento.TipoDocumento.Cpf,
             14 => EnumsDocumento.TipoDocumento.Cnpj,
-            _ => throw new ArgumentException(
+            _ => throw new ValidacaoDominioException(
                 "O documento deve ter 11 dígitos (CPF) ou 14 dígitos (CNPJ).",
                 nameof(valor))
         };
 
         if (Tipo == EnumsDocumento.TipoDocumento.Cpf && !CpfValido(numero))
-            throw new ArgumentException($"O CPF '{valor}' é inválido.", nameof(valor));
+            throw new ValidacaoDominioException($"O CPF '{valor}' é inválido.", nameof(valor));
 
         if (Tipo == EnumsDocumento.TipoDocumento.Cnpj && !CnpjValido(numero))
-            throw new ArgumentException($"O CNPJ '{valor}' é inválido.", nameof(valor));
+            throw new ValidacaoDominioException($"O CNPJ '{valor}' é inválido.", nameof(valor));
 
         Numero = numero;
     }

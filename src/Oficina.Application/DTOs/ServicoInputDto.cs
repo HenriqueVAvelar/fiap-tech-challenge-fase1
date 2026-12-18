@@ -4,10 +4,10 @@ namespace Oficina.Application.DTOs;
 
 public class ServicoInputDto
 {
-    [Required]
+    [Required(ErrorMessage = "A descrição do serviço é obrigatória.")]
     public string Descricao { get; set; } = string.Empty;
 
-    [Required]
+    [Range(0, 999999999.99, ErrorMessage = "O valor do serviço não pode ser negativo.")]
     public decimal Valor { get; set; }
 
     [Required]

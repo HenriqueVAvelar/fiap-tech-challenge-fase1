@@ -26,10 +26,10 @@ public class Orcamento
         decimal valorPecasInsumos)
     {
         if (valorServicos < 0)
-            throw new ArgumentOutOfRangeException(nameof(valorServicos));
+            throw new ValidacaoDominioIntervaloException(nameof(valorServicos));
 
         if (valorPecasInsumos < 0)
-            throw new ArgumentOutOfRangeException(nameof(valorPecasInsumos));
+            throw new ValidacaoDominioIntervaloException(nameof(valorPecasInsumos));
 
         ValorServicos = valorServicos;
         ValorPecasInsumos = valorPecasInsumos;
@@ -42,7 +42,7 @@ public class Orcamento
     internal void Disponibilizar()
     {
         if (DataDisponibilizacao.HasValue)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "O orçamento já foi disponibilizado.");
 
         DataDisponibilizacao = DateTime.UtcNow;
@@ -51,7 +51,7 @@ public class Orcamento
     internal void Aprovar()
     {
         if (Status != EnumsOrcamento.StatusOrcamento.Pendente)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "Somente um orçamento pendente pode ser aprovado.");
 
         Status = EnumsOrcamento.StatusOrcamento.Aprovado;
@@ -61,7 +61,7 @@ public class Orcamento
     internal void Rejeitar()
     {
         if (Status != EnumsOrcamento.StatusOrcamento.Pendente)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "Somente um orçamento pendente pode ser rejeitado.");
 
         Status = EnumsOrcamento.StatusOrcamento.Rejeitado;

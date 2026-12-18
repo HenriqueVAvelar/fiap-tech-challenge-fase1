@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 
 namespace Oficina.Domain.ValueObjects;
 
@@ -16,14 +16,14 @@ public class Placa
     {
         if (string.IsNullOrWhiteSpace(valor))
         {
-            throw new ArgumentException("A placa não pode ser vazia.", nameof(valor));
+            throw new ValidacaoDominioException("A placa não pode ser vazia.", nameof(valor));
         }
 
         var normalizada = Normalizar(valor);
 
         if (!FormatoAntigo.IsMatch(normalizada) && !FormatoMercosul.IsMatch(normalizada))
         {
-            throw new ArgumentException(
+            throw new ValidacaoDominioException(
                 $"A placa '{valor}' não está em um formato válido.",
                 nameof(valor));
         }

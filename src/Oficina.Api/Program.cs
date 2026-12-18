@@ -2,6 +2,7 @@ using dotenv.net;
 using Microsoft.OpenApi.Models;
 using OpenTelemetry.Metrics;
 using Oficina.Api.Extensions;
+using Oficina.Api.Middleware;
 using Oficina.Application.Extensions;
 using Oficina.Infrastructure.Extensions;
 using Oficina.Infrastructure.Security;
@@ -24,7 +25,8 @@ builder.Services.AddOpenTelemetry()
 
 // Configurações Globais da API
 builder.Services.AddControllers()
-    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()))
+    .UsarRespostaDeValidacaoEmPortugues();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddSwaggerGen(options =>
@@ -71,6 +73,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// Traduz exceções de negócio em 400/404/409
+app.UseTratamentoErros();
 
 app.UseHttpsRedirection();
 

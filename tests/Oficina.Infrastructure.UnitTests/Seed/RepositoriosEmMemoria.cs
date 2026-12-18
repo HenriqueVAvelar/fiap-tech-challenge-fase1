@@ -63,7 +63,7 @@ internal sealed class RepositoriosEmMemoria
 
         public Task AdicionarAsync(Estoque estoque)
         {
-            estoque.Id = _proximoId++;
+            DefinirId(estoque, _proximoId++);
             Itens.Add(estoque);
             return Task.CompletedTask;
         }
@@ -100,7 +100,7 @@ internal sealed class RepositoriosEmMemoria
 
         public Task AdicionarAsync(Cliente cliente)
         {
-            cliente.Id = _proximoId++;
+            DefinirId(cliente, _proximoId++);
             Itens.Add(cliente);
             return Task.CompletedTask;
         }
@@ -131,7 +131,7 @@ internal sealed class RepositoriosEmMemoria
 
         public Task AdicionarAsync(Veiculo veiculo)
         {
-            veiculo.Id = _proximoId++;
+            DefinirId(veiculo, _proximoId++);
             Itens.Add(veiculo);
             return Task.CompletedTask;
         }
@@ -156,7 +156,7 @@ internal sealed class RepositoriosEmMemoria
 
         public Task AdicionarAsync(Servico servico)
         {
-            servico.Id = _proximoId++;
+            DefinirId(servico, _proximoId++);
             Itens.Add(servico);
             return Task.CompletedTask;
         }

@@ -33,13 +33,13 @@ public class ServicoServiceTests
     [InlineData("   ")]
     public async Task Criar_DeveLancarExcecao_QuandoDescricaoVazia(string descricao)
     {
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.CriarAsync(Input(descricao)));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.CriarAsync(Input(descricao)));
     }
 
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoValorNegativo()
     {
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.CriarAsync(Input(valor: -1m)));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.CriarAsync(Input(valor: -1m)));
     }
 
     [Fact]
@@ -71,7 +71,7 @@ public class ServicoServiceTests
     {
         var criado = await _service.CriarAsync(Input());
 
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, Input(valor: -5m)));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.AtualizarAsync(criado.Id, Input(valor: -5m)));
         Assert.Equal(100m, _repository.Servicos.Single().Valor);
     }
 

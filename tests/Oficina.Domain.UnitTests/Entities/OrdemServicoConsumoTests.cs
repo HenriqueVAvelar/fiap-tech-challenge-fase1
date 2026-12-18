@@ -58,7 +58,7 @@ public class OrdemServicoConsumoTests
     {
         var ordem = CriarOrdemEmExecucao(2);
 
-        Assert.Throws<ArgumentException>(() => ordem.RegistrarConsumoPecasInsumos(Array.Empty<int>()));
+        Assert.ThrowsAny<ArgumentException>(() => ordem.RegistrarConsumoPecasInsumos(Array.Empty<int>()));
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public class OrdemServicoConsumoTests
     {
         var ordem = CriarOrdemEmExecucao(2, 3);
 
-        Assert.Throws<KeyNotFoundException>(() => ordem.RegistrarConsumoPecasInsumos(new[] { 1, 99 }));
+        Assert.ThrowsAny<KeyNotFoundException>(() => ordem.RegistrarConsumoPecasInsumos(new[] { 1, 99 }));
 
         Assert.All(ordem.ItensPecaInsumo, i => Assert.False(i.Consumido));
     }
@@ -77,7 +77,7 @@ public class OrdemServicoConsumoTests
         var ordem = CriarOrdemEmExecucao(2, 3);
         ordem.RegistrarConsumoPecasInsumos(new[] { 1 });
 
-        Assert.Throws<InvalidOperationException>(() => ordem.RegistrarConsumoPecasInsumos(new[] { 2, 1 }));
+        Assert.ThrowsAny<InvalidOperationException>(() => ordem.RegistrarConsumoPecasInsumos(new[] { 2, 1 }));
 
         Assert.False(ordem.ItensPecaInsumo.Single(i => i.Id == 2).Consumido);
     }
@@ -89,7 +89,7 @@ public class OrdemServicoConsumoTests
         ordem.IniciarDiagnostico();
         ordem.AdicionarPecaInsumo(10, "Peça 1", EnumsConsumivel.TipoConsumivel.Peca, 2, 50m);
 
-        Assert.Throws<InvalidOperationException>(() => ordem.RegistrarConsumoPecasInsumos(new[] { 0 }));
+        Assert.ThrowsAny<InvalidOperationException>(() => ordem.RegistrarConsumoPecasInsumos(new[] { 0 }));
     }
 
     [Fact]

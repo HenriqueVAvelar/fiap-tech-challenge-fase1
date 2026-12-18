@@ -1,5 +1,6 @@
-﻿using Oficina.Application.DTOs.OrdemServico;
+using Oficina.Application.DTOs.OrdemServico;
 using Oficina.Application.Interfaces;
+using Oficina.Application.Validation;
 using Oficina.Domain.Entities;
 using Oficina.Domain.Enums;
 using Oficina.Domain.Interfaces;
@@ -46,7 +47,7 @@ public class OrdemServicoService : IOrdemServicoService
         var cliente = await _clienteRepository.ObterPorDocumentoAsync(doc.Numero);
 
         if (cliente is null)
-            throw new KeyNotFoundException(
+            throw new RecursoNaoEncontradoException(
                 $"Cliente com o documento '{doc.Formatado()}' não encontrado.");
 
         var ordens = await _ordemServicoRepository.ObterPorClienteIdAsync(cliente.Id);
@@ -57,6 +58,7 @@ public class OrdemServicoService : IOrdemServicoService
     public async Task<OrdemServicoDto> CriarAsync(
         CriarOrdemServicoInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var documento = new Documento(input.Documento);
         var placa = new Placa(input.Placa);
 
@@ -64,19 +66,19 @@ public class OrdemServicoService : IOrdemServicoService
             await _clienteRepository.ObterPorDocumentoAsync(documento.Numero);
 
         if (cliente is null)
-            throw new KeyNotFoundException(
+            throw new RecursoNaoEncontradoException(
                 $"Cliente com o documento '{documento.Formatado()}' não encontrado.");
 
         var veiculo =
             await _veiculoRepository.ObterPorPlacaAsync(placa.Valor);
 
         if (veiculo is null)
-            throw new KeyNotFoundException(
+            throw new RecursoNaoEncontradoException(
                 $"Veículo com a placa '{placa.Valor}' não encontrado.");
 
         if (veiculo.ClienteId != cliente.Id)
         {
-            throw new InvalidOperationException(
+            throw new ConflitoAplicacaoException(
                 "O veículo informado não pertence ao cliente da Ordem de Serviço.");
         }
 
@@ -95,17 +97,18 @@ public class OrdemServicoService : IOrdemServicoService
         int ordemServicoId,
         AdicionarServicoOrdemInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var ordem = await ObterOrdemAsync(ordemServicoId);
 
         var servico =
             await _servicoRepository.ObterPorIdAsync(input.ServicoId);
 
         if (servico is null)
-            throw new KeyNotFoundException(
+            throw new RecursoNaoEncontradoException(
                 $"Serviço {input.ServicoId} não encontrado.");
 
         if (!servico.Ativo)
-            throw new InvalidOperationException(
+            throw new ConflitoAplicacaoException(
                 "Não é possível adicionar um serviço inativo à Ordem de Serviço.");
 
         ordem.AdicionarServico(
@@ -134,17 +137,18 @@ public class OrdemServicoService : IOrdemServicoService
         int ordemServicoId,
         AdicionarPecaInsumoOrdemInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var ordem = await ObterOrdemAsync(ordemServicoId);
 
         var item =
             await _catalogoRepository.ObterPorIdAsync(input.CatalogoId);
 
         if (item is null)
-            throw new KeyNotFoundException(
+            throw new RecursoNaoEncontradoException(
                 $"Item de catálogo {input.CatalogoId} não encontrado.");
 
         if (!item.Ativo)
-            throw new InvalidOperationException(
+            throw new ConflitoAplicacaoException(
                 "Não é possível adicionar um item de catálogo inativo à Ordem de Serviço.");
 
         await GarantirSaldoAsync(ordem, item, input.Quantidade);
@@ -165,6 +169,7 @@ public class OrdemServicoService : IOrdemServicoService
         int ordemServicoId,
         RegistrarConsumoOrdemInputDto input)
     {
+        ValidadorDeEntrada.Validar(input);
         var ordem = await ObterOrdemAsync(ordemServicoId);
 
         var itens = ordem.RegistrarConsumoPecasInsumos(input.ItensIds);
@@ -175,11 +180,11 @@ public class OrdemServicoService : IOrdemServicoService
                 await _estoqueRepository.ObterPorCatalogoIdAsync(item.CatalogoId);
 
             if (estoque is null)
-                throw new InvalidOperationException(
+                throw new ConflitoAplicacaoException(
                     $"Não há estoque cadastrado para '{item.Nome}'.");
 
             if (!estoque.PossuiSaldoPara(item.Quantidade))
-                throw new InvalidOperationException(
+                throw new ConflitoAplicacaoException(
                     $"Estoque insuficiente para '{item.Nome}'. " +
                     $"Saldo: {estoque.Quantidade}; necessário: {item.Quantidade}.");
 
@@ -304,7 +309,7 @@ public class OrdemServicoService : IOrdemServicoService
         var saldo = estoque?.Quantidade ?? 0;
 
         if (estoque is null || !estoque.PossuiSaldoPara(jaIncluida + quantidade))
-            throw new InvalidOperationException(
+            throw new ConflitoAplicacaoException(
                 $"Estoque insuficiente para '{item.Nome}'. " +
                 $"Saldo: {saldo}; já incluído na OS: {jaIncluida}; solicitado: {quantidade}.");
     }
@@ -320,7 +325,7 @@ public class OrdemServicoService : IOrdemServicoService
         var cliente = await _clienteRepository.ObterPorDocumentoAsync(doc.Numero);
 
         if (cliente is null)
-            throw new KeyNotFoundException(
+            throw new RecursoNaoEncontradoException(
                 $"Cliente com o documento '{doc.Formatado()}' não encontrado.");
 
         var aguardando = (await _ordemServicoRepository.ObterPorClienteIdAsync(cliente.Id))
@@ -335,18 +340,18 @@ public class OrdemServicoService : IOrdemServicoService
             var veiculo = await _veiculoRepository.ObterPorPlacaAsync(numeroPlaca.Valor);
 
             if (veiculo is null)
-                throw new KeyNotFoundException(
+                throw new RecursoNaoEncontradoException(
                     $"Veículo com a placa '{numeroPlaca.Valor}' não encontrado.");
 
             aguardando = aguardando.Where(o => o.VeiculoId == veiculo.Id).ToList();
         }
 
         if (aguardando.Count == 0)
-            throw new InvalidOperationException(
+            throw new ConflitoAplicacaoException(
                 "Nenhuma Ordem de Serviço com orçamento aguardando decisão foi encontrada para este cliente.");
 
         if (aguardando.Count > 1)
-            throw new InvalidOperationException(
+            throw new ConflitoAplicacaoException(
                 "O cliente possui mais de uma Ordem de Serviço aguardando decisão. " +
                 "Informe a placa do veículo.");
 
@@ -362,7 +367,7 @@ public class OrdemServicoService : IOrdemServicoService
 
         if (ordem is null)
         {
-            throw new KeyNotFoundException(
+            throw new RecursoNaoEncontradoException(
                 $"Ordem de Serviço {ordemServicoId} não encontrada.");
         }
 

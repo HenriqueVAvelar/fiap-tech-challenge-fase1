@@ -23,33 +23,29 @@ public class VeiculosController : ApiControllerBase
         => Ok(await _service.ObterTodosAsync());
         
     [HttpGet("{placa}")]
-    public Task<IActionResult> GetByPlaca(string placa)
-        => ExecutarAsync(async () =>
-        {
-            var result = await _service.ObterPorPlacaAsync(placa);
+    public async Task<IActionResult> GetByPlaca(string placa)
+    {
+        var result = await _service.ObterPorPlacaAsync(placa);
 
-            return result is null ? NotFound() : Ok(result);
-        });
+        return result is null ? NotFound() : Ok(result);
+    }
 
     [HttpPost]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Create([FromBody] VeiculoInputDto veiculo)
-        => ExecutarAsync(async () =>
-        {
-            var criado = await _service.CriarAsync(veiculo);
+    public async Task<IActionResult> Create([FromBody] VeiculoInputDto veiculo)
+    {
+        var criado = await _service.CriarAsync(veiculo);
 
-            return CreatedAtAction(nameof(GetByPlaca), new { placa = criado.Placa }, criado);
-        });
+        return CreatedAtAction(nameof(GetByPlaca), new { placa = criado.Placa }, criado);
+    }
 
     [HttpPut("{placa}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Update(string placa, [FromBody] VeiculoInputDto veiculo)
-        => ExecutarAsync(async () =>
-            await _service.AtualizarAsync(placa, veiculo) ? NoContent() : NotFound());
+    public async Task<IActionResult> Update(string placa, [FromBody] VeiculoInputDto veiculo)
+        => await _service.AtualizarAsync(placa, veiculo) ? NoContent() : NotFound();
 
     [HttpDelete("{placa}")]
     [Authorize(Roles = nameof(EnumsUsuario.PerfilUsuario.Administrador))]
-    public Task<IActionResult> Delete(string placa)
-        => ExecutarAsync(async () =>
-            await _service.RemoverAsync(placa) ? NoContent() : NotFound());
+    public async Task<IActionResult> Delete(string placa)
+        => await _service.RemoverAsync(placa) ? NoContent() : NotFound();
 }

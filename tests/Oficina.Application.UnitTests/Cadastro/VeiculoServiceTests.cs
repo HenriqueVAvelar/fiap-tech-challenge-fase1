@@ -46,7 +46,7 @@ public class VeiculoServiceTests
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoClienteNaoExiste()
     {
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.CriarAsync(Input(clienteId: 99)));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.CriarAsync(Input(clienteId: 99)));
     }
 
     [Fact]
@@ -54,13 +54,13 @@ public class VeiculoServiceTests
     {
         await _service.CriarAsync(Input("ABC1234"));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.CriarAsync(Input("abc-1234")));
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.CriarAsync(Input("abc-1234")));
     }
 
     [Fact]
     public async Task Criar_DeveLancarExcecao_QuandoPlacaInvalida()
     {
-        await Assert.ThrowsAsync<ArgumentException>(() => _service.CriarAsync(Input("XX")));
+        await Assert.ThrowsAnyAsync<ArgumentException>(() => _service.CriarAsync(Input("XX")));
     }
 
     [Fact]
@@ -106,7 +106,7 @@ public class VeiculoServiceTests
         await _service.CriarAsync(Input("ABC1234"));
         await _service.CriarAsync(Input("DEF5678"));
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.AtualizarAsync("DEF5678", Input("ABC1234")));
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(() => _service.AtualizarAsync("DEF5678", Input("ABC1234")));
     }
 
     [Fact]
@@ -114,7 +114,7 @@ public class VeiculoServiceTests
     {
         await _service.CriarAsync(Input("ABC1234"));
 
-        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.AtualizarAsync("ABC1234", Input("ABC1234", clienteId: 99)));
+        await Assert.ThrowsAnyAsync<KeyNotFoundException>(() => _service.AtualizarAsync("ABC1234", Input("ABC1234", clienteId: 99)));
     }
 
     [Fact]

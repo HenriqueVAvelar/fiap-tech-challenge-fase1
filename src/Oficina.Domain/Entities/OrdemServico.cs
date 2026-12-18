@@ -1,4 +1,4 @@
-﻿using Oficina.Domain.Enums;
+using Oficina.Domain.Enums;
 
 namespace Oficina.Domain.Entities;
 
@@ -42,12 +42,12 @@ public class OrdemServico
     public OrdemServico(int clienteId, int veiculoId)
     {
         if (clienteId <= 0)
-            throw new ArgumentOutOfRangeException(
+            throw new ValidacaoDominioIntervaloException(
                 nameof(clienteId),
                 "O cliente informado é inválido.");
 
         if (veiculoId <= 0)
-            throw new ArgumentOutOfRangeException(
+            throw new ValidacaoDominioIntervaloException(
                 nameof(veiculoId),
                 "O veículo informado é inválido.");
 
@@ -64,13 +64,13 @@ public class OrdemServico
         decimal valor)
     {
         if (Orcamento is not null)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "Não é possível adicionar serviços após a geração do orçamento.");
 
         if (Status != EnumsOrdemServico.StatusOrdemServico.Recebida &&
             Status != EnumsOrdemServico.StatusOrdemServico.EmDiagnostico)
         {
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "Não é possível adicionar serviços no estado atual da Ordem de Serviço.");
         }
 
@@ -98,7 +98,7 @@ public class OrdemServico
             EnumsOrdemServico.StatusOrdemServico.EmDiagnostico);
 
         if (Orcamento is not null)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "Não é possível adicionar peças ou insumos após a geração do orçamento.");
 
         _itensPecaInsumo.Add(
@@ -124,7 +124,7 @@ public class OrdemServico
         var ids = itensIds.Distinct().ToList();
 
         if (ids.Count == 0)
-            throw new ArgumentException(
+            throw new ValidacaoDominioException(
                 "Informe ao menos uma peça ou insumo para registrar o consumo.",
                 nameof(itensIds));
 
@@ -135,11 +135,11 @@ public class OrdemServico
             var item = _itensPecaInsumo.FirstOrDefault(i => i.Id == itemId);
 
             if (item is null)
-                throw new KeyNotFoundException(
+                throw new EntidadeDominioNaoEncontradaException(
                     $"Peça ou insumo {itemId} não encontrado na Ordem de Serviço.");
 
             if (item.Consumido)
-                throw new InvalidOperationException(
+                throw new RegraDeDominioException(
                     $"O consumo de '{item.Nome}' já foi registrado.");
 
             itens.Add(item);
@@ -156,7 +156,7 @@ public class OrdemServico
             EnumsOrdemServico.StatusOrdemServico.EmDiagnostico);
 
         if (DataConclusaoDiagnostico.HasValue)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "O diagnóstico já foi concluído.");
 
         DataConclusaoDiagnostico = DateTime.UtcNow;
@@ -168,15 +168,15 @@ public class OrdemServico
             EnumsOrdemServico.StatusOrdemServico.EmDiagnostico);
 
         if (!DataConclusaoDiagnostico.HasValue)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "O diagnóstico deve ser concluído antes da geração do orçamento.");
 
         if (Orcamento is not null)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "Já existe um orçamento para esta Ordem de Serviço.");
 
         if (_itensServico.Count == 0)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "A Ordem de Serviço deve possuir pelo menos um serviço.");
 
         var valorServicos =
@@ -196,7 +196,7 @@ public class OrdemServico
             EnumsOrdemServico.StatusOrdemServico.EmDiagnostico);
 
         if (Orcamento is null)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "O orçamento ainda não foi gerado.");
 
         Orcamento.Disponibilizar();
@@ -211,7 +211,7 @@ public class OrdemServico
             EnumsOrdemServico.StatusOrdemServico.AguardandoAprovacao);
 
         if (Orcamento is null)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "O orçamento ainda não foi gerado.");
 
         Orcamento.Aprovar();
@@ -223,7 +223,7 @@ public class OrdemServico
             EnumsOrdemServico.StatusOrdemServico.AguardandoAprovacao);
 
         if (Orcamento is null)
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "O orçamento ainda não foi gerado.");
 
         Orcamento.Rejeitar();
@@ -237,7 +237,7 @@ public class OrdemServico
         if (Orcamento is null ||
             Orcamento.Status != EnumsOrcamento.StatusOrcamento.Aprovado)
         {
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 "A execução somente pode ser iniciada após a aprovação do orçamento.");
         }
 
@@ -268,7 +268,7 @@ public class OrdemServico
     {
         if (Status != statusEsperado)
         {
-            throw new InvalidOperationException(
+            throw new RegraDeDominioException(
                 $"Operação inválida para uma Ordem de Serviço com status '{Status}'.");
         }
     }
